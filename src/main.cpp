@@ -1,8 +1,7 @@
-#include <iostream>
+#include <core/core_engine.hpp>
 
 int main()
 {
-
-    std::cout << sum(1, 2) << std::endl;
+    core::Engine& box = core::Engine::Create(800u, 600u, "Hello", false);
     return 0;
 }

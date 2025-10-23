@@ -1,0 +1,37 @@
+// File core_engine.hpp --------------------------------------------
+#ifndef CORE_ENGINE_HPP_
+#define CORE_ENGINE_HPP_
+
+#include <core/core_none_copyable.hpp>
+
+#include <SFML/Graphics.hpp>
+#include <SFML/System/String.hpp>
+
+namespace core {
+class Engine {
+private:
+    sf::RenderWindow* m_pWindow = nullptr;
+    bool m_fullScreen;
+
+private:
+    Engine() = default;
+    Engine(const unsigned& width,
+        const unsigned& height,
+        const sf::String& title,
+        const bool& fullScreen);
+
+public:
+    static Engine& Create(const unsigned& width = 800u,
+        const unsigned& height = 600u,
+        const sf::String& title = L"Игра", const bool& fullScreen = false)
+    {
+        static Engine instance(width, height, title, fullScreen);
+        return instance;
+    }
+    ~Engine() { delete m_pWindow; }
+
+}; // class Engine
+
+} // namespace core
+#endif
+// End of file core_engine.hpp -------------------------------------
