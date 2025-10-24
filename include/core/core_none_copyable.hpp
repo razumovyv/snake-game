@@ -1,8 +1,6 @@
-// File core_engine.hpp --------------------------------------------
-#ifndef CORE_ENGINE_HPP_
-#define CORE_ENGINE_HPP_
-
-#include <SFML/Graphics.hpp>
+// File core_none_copyable.hpp --------------------------------------------
+#ifndef CORE_NONECOPYABLE_HPP_
+#define CORE_NONECOPYABLE_HPP_
 
 namespace core {
 class NoneCopyable {
@@ -16,5 +14,5 @@ public:
 }; // class Engine
 
 } // namespace core
-#endif
-// End of file core_engine.hpp -------------------------------------
+#endif //! CORE_NONECOPYABLE_HPP_
+// End of file core_none_copyable.hpp -------------------------------------
