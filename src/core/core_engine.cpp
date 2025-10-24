@@ -13,4 +13,35 @@ Engine::Engine(const unsigned& width,
     }
 }
 
+Engine::~Engine()
+{
+    delete m_pWindow;
+    m_game = nullptr;
+}
+
+void Engine::LoadGame(IGame* game)
+{
+    m_game = game;
+}
+
+void Engine::Input()
+{
+    m_game->Input();
+}
+void Engine::Update(const float& epsilon)
+{
+    m_game->Update(epsilon);
+}
+void Engine::Draw()
+{
+    m_game->Draw();
+}
+
+void Engine::Play()
+{
+    Input();
+    Update(3.2f);
+    Draw();
+}
+
 } // namespace core

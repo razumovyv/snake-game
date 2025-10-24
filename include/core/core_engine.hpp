@@ -2,6 +2,7 @@
 #ifndef CORE_ENGINE_HPP_
 #define CORE_ENGINE_HPP_
 
+#include <core/core_game_interface.hpp>
 #include <core/core_none_copyable.hpp>
 
 #include <SFML/Graphics.hpp>
@@ -11,6 +12,8 @@ namespace core {
 class Engine {
 private:
     sf::RenderWindow* m_pWindow = nullptr;
+    IGame* m_game = nullptr;
+
     bool m_fullScreen;
 
 private:
@@ -19,6 +22,9 @@ private:
         const unsigned& height,
         const sf::String& title,
         const bool& fullScreen);
+    void Input();
+    void Update(const float& epsilon);
+    void Draw();
 
 public:
     static Engine& Create(const unsigned& width = 800u,
@@ -28,10 +34,13 @@ public:
         static Engine instance(width, height, title, fullScreen);
         return instance;
     }
-    ~Engine() { delete m_pWindow; }
+    void LoadGame(IGame* game);
+    void Play();
+
+    ~Engine();
 
 }; // class Engine
 
 } // namespace core
-#endif
+#endif //! CORE_ENGINE_HPP_
 // End of file core_engine.hpp -------------------------------------
