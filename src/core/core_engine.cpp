@@ -28,9 +28,9 @@ void Engine::Input()
 {
     m_game->Input();
 }
-void Engine::Update(const float& epsilon)
+void Engine::Update(const double& elapsed)
 {
-    m_game->Update(epsilon);
+    m_game->Update(elapsed);
 }
 void Engine::Draw()
 {
@@ -40,7 +40,7 @@ void Engine::Draw()
 void Engine::Play()
 {
     Input();
-    Update(3.2f);
+    Update(3.2);
     Draw();
 }
 

@@ -23,7 +23,7 @@ private:
         const sf::String& title,
         const bool& fullScreen);
     void Input();
-    void Update(const float& epsilon);
+    void Update(const double& elapsed);
     void Draw();
 
 public:
