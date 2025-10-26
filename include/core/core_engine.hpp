@@ -7,14 +7,15 @@
 
 #include <SFML/Graphics.hpp>
 #include <SFML/System/String.hpp>
+#include <SFML/System/Time.hpp>
 
 namespace core {
 class Engine {
 private:
     sf::RenderWindow* m_pWindow = nullptr;
     IGame* m_game = nullptr;
-
     bool m_fullScreen;
+    static const sf::Time timePerFrame;
 
 private:
     Engine() = default;
@@ -23,8 +24,8 @@ private:
         const sf::String& title,
         const bool& fullScreen);
     void Input();
-    void Update(const double& elapsed);
-    void Draw();
+    void Update(const sf::Time& elapsed);
+    void Render();
 
 public:
     static Engine& Create(const unsigned& width = 800u,
@@ -34,7 +35,7 @@ public:
         static Engine instance(width, height, title, fullScreen);
         return instance;
     }
-    void LoadGame(IGame* game);
+    int LoadGame(IGame* game);
     void Play();
 
     ~Engine();

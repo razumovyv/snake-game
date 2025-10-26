@@ -4,7 +4,7 @@
 int main()
 {
     snake::Game game;
-    core::Engine& box = core::Engine::Create(800u, 600u, "Hello", false);
+    core::Engine& box = core::Engine::Create(800u, 600u, L"Змейка", false);
     box.LoadGame(&game);
     box.Play();
     return 0;

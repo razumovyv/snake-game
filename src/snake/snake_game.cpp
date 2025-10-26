@@ -4,22 +4,18 @@
 namespace snake {
 void Game::Init()
 {
-    std::cout << "Hello from Game::Init()" << std::endl;
 }
 
 void Game::Input()
 {
-    std::cout << "Hello from Game::Input()" << std::endl;
 }
 
-void Game::Update(const float& epsilon)
+void Game::Update(const sf::Time& elapsed)
 {
-    std::cout << "Hello from Game::Update()" << std::endl;
 }
 
 void Game::Draw()
 {
-    std::cout << "Hello from Game::Draw()" << std::endl;
 }
 
 } // namespace snake

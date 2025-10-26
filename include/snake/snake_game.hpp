@@ -12,7 +12,7 @@ public:
     ~Game() = default;
     virtual void Init() override;
     virtual void Input() override;
-    virtual void Update(const double& elapsed) override;
+    virtual void Update(const sf::Time& elapsed) override;
     virtual void Draw() override;
 };
 } // namespace snake

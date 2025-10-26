@@ -2,6 +2,8 @@
 
 namespace core {
 
+const sf::Time Engine::timePerFrame = sf::seconds(1.0f / 60.0f);
+
 Engine::Engine(const unsigned& width,
     const unsigned& height,
     const sf::String& title,
@@ -9,7 +11,7 @@ Engine::Engine(const unsigned& width,
 {
     if (m_pWindow == nullptr) {
         m_fullScreen = fullScreen;
-        m_pWindow = new sf::RenderWindow(sf::VideoMode({ width, height }), title);
+        m_pWindow = new sf::RenderWindow(sf::VideoMode({ width, height }), title, sf::Style::Close);
     }
 }
 
@@ -19,29 +21,52 @@ Engine::~Engine()
     m_game = nullptr;
 }
 
-void Engine::LoadGame(IGame* game)
+int Engine::LoadGame(IGame* game)
 {
     m_game = game;
+    if (!m_game)
+        return -1;
+    m_game->Init();
+    return 0;
 }
 
 void Engine::Input()
 {
-    m_game->Input();
+    while (const std::optional event = m_pWindow->pollEvent()) {
+        if (event->is<sf::Event::Closed>()) {
+            m_pWindow->close();
+        }
+        m_game->Input();
+    }
 }
-void Engine::Update(const double& elapsed)
+void Engine::Update(const sf::Time& elapsed)
 {
     m_game->Update(elapsed);
 }
-void Engine::Draw()
+void Engine::Render()
 {
+    m_pWindow->clear();
     m_game->Draw();
+    m_pWindow->display();
 }
 
 void Engine::Play()
 {
-    Input();
-    Update(3.2);
-    Draw();
+    sf::Clock clock;
+    sf::Time timeFrameLastUpdate = sf::Time::Zero;
+    while (m_pWindow->isOpen()) {
+        sf::Time elapseTime = clock.restart();
+        timeFrameLastUpdate += elapseTime;
+
+        Input();
+
+        while (timeFrameLastUpdate > timePerFrame) {
+            timeFrameLastUpdate -= timePerFrame;
+            Update(timePerFrame);
+        }
+
+        Render();
+    }
 }
 
 } // namespace core
