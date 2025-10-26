@@ -11,7 +11,7 @@ public:
     Game() = default;
     ~Game() = default;
     virtual void Init() override;
-    virtual void Input() override;
+    virtual void Input(const std::optional<sf::Event>& event) override;
     virtual void Update(const sf::Time& elapsed) override;
     virtual void Draw() override;
 };

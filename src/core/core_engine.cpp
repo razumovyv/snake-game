@@ -36,7 +36,7 @@ void Engine::Input()
             m_isPlaying = false;
             m_pWindow->close();
         }
-        m_game->Input();
+        m_game->Input(event);
     }
 }
 void Engine::Update(const sf::Time& elapsed)
