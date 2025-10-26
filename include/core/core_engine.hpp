@@ -14,15 +14,14 @@ class Engine {
 private:
     sf::RenderWindow* m_pWindow = nullptr;
     IGame* m_game = nullptr;
-    bool m_fullScreen;
+    bool m_isPlaying;
     static const sf::Time timePerFrame;
 
 private:
     Engine() = default;
     Engine(const unsigned& width,
         const unsigned& height,
-        const sf::String& title,
-        const bool& fullScreen);
+        const sf::String& title);
     void Input();
     void Update(const sf::Time& elapsed);
     void Render();
@@ -30,9 +29,9 @@ private:
 public:
     static Engine& Create(const unsigned& width = 800u,
         const unsigned& height = 600u,
-        const sf::String& title = L"Игра", const bool& fullScreen = false)
+        const sf::String& title = L"Игра")
     {
-        static Engine instance(width, height, title, fullScreen);
+        static Engine instance(width, height, title);
         return instance;
     }
     int LoadGame(IGame* game);

@@ -6,11 +6,10 @@ const sf::Time Engine::timePerFrame = sf::seconds(1.0f / 60.0f);
 
 Engine::Engine(const unsigned& width,
     const unsigned& height,
-    const sf::String& title,
-    const bool& fullScreen)
+    const sf::String& title)
 {
     if (m_pWindow == nullptr) {
-        m_fullScreen = fullScreen;
+        m_isPlaying = false;
         m_pWindow = new sf::RenderWindow(sf::VideoMode({ width, height }), title, sf::Style::Close);
     }
 }
@@ -34,6 +33,7 @@ void Engine::Input()
 {
     while (const std::optional event = m_pWindow->pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
+            m_isPlaying = false;
             m_pWindow->close();
         }
         m_game->Input();
@@ -52,9 +52,10 @@ void Engine::Render()
 
 void Engine::Play()
 {
+    m_isPlaying = true;
     sf::Clock clock;
     sf::Time timeFrameLastUpdate = sf::Time::Zero;
-    while (m_pWindow->isOpen()) {
+    while (m_isPlaying && m_pWindow->isOpen()) {
         sf::Time elapseTime = clock.restart();
         timeFrameLastUpdate += elapseTime;
 
