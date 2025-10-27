@@ -10,7 +10,6 @@
 namespace core {
 class IGame {
 public:
-    IGame() = default;
     ~IGame() = default;
 
     virtual void Init() = 0;
