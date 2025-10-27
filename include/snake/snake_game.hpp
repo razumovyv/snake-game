@@ -2,10 +2,19 @@
 #ifndef SNAKE_GAME_HPP_
 #define SNAKE_GAME_HPP_
 
+#include <SFML/Graphics/Texture.hpp>
+#include <string>
+
 #include <core/core_game_interface.hpp>
 
 namespace snake {
 class Game : public core::IGame {
+
+private:
+    std::string m_textureHeadFileName;
+    std::string m_textureBodyFileName;
+    std::string m_textureFoodFileName;
+    std::string m_textureAreaFileName;
 
 public:
     Game() = default;
