@@ -23,7 +23,7 @@ if(${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
 elseif(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
     set(SNAKE_LINUX_SYSTEM 1)
 else()
-    message(FATAL_ERROR "The RuFileCommander do not support your operating system")
+    message(FATAL_ERROR "The Snake do not support your operating system")
     return()
 endif()
 
