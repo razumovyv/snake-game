@@ -10,7 +10,7 @@
 namespace core {
 class IGame {
 public:
-    ~IGame() = default;
+    virtual ~IGame() = default;
 
     virtual void Init() = 0;
     virtual void Input(const std::optional<sf::Event>& event) = 0;
