@@ -8,11 +8,13 @@ project(
 
 Set(CMAKE_CXX_EXTENSIONS OFF)
 
-Set(CXX_STANDARD 17)
+Set(CXX_STANDARD 20)
 Set(CXX_STANDARD_REQUIRED TRUE)
 
 # Run the cmake config script
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/config.cmake)
+
+file(COPY ${PROJECT_SOURCE_DIR}/assets DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
 
 include(FetchContent)
 FetchContent_Declare(SFML

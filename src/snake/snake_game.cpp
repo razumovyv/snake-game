@@ -22,4 +22,13 @@ void Game::Draw()
 {
 }
 
+int Game::AddImageFromFile(const std::string& imageName, const std::string& fileName)
+{
+    sf::Image img;
+    if (!img.loadFromFile(fileName))
+        return -1;
+    m_textureImages.insert({ imageName, img });
+    return 0;
+}
+
 } // namespace snake
