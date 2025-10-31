@@ -5,7 +5,6 @@
 int main()
 {
     snake::Game game;
-    std::cout << "Loaded status:" << game.AddImageFromFile("head", "assets/images/head.png") << std::endl;
     core::Engine& box = core::Engine::Create(800u, 600u, L"Змейка");
     box.LoadGame(&game);
     box.Play();

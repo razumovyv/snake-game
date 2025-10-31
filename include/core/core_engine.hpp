@@ -9,6 +9,9 @@
 #include <SFML/System/String.hpp>
 #include <SFML/System/Time.hpp>
 
+#include <string>
+#include <unordered_map>
+
 namespace core {
 class Engine {
 private:

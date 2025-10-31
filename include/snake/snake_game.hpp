@@ -2,26 +2,37 @@
 #ifndef SNAKE_GAME_HPP_
 #define SNAKE_GAME_HPP_
 
+#include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Image.hpp>
-#include <map>
+#include <SFML/Graphics/Texture.hpp>
 #include <string>
+#include <unordered_map>
 
 #include <core/core_game_interface.hpp>
+
+#include <snake/snake_types.hpp>
 
 namespace snake {
 class Game : public core::IGame {
 
 private:
-    std::map<std::string, sf::Image> m_textureImages;
+    const unsigned SPRITE_WiDTH = 32;
+    const unsigned SPRITE_HEIGHT = 32;
+    std::unordered_map<snake::Assets, sf::Texture> m_textures;
+    std::unordered_map<snake::Fonts, sf::Font> m_fonts;
 
-public:
-    Game() = default;
-    ~Game() = default;
+private:
+    int AddTextureFromFile(const snake::Assets&, const std::string& fileName);
+
+protected:
     virtual void Init() override;
     virtual void Input(const std::optional<sf::Event>& event) override;
     virtual void Update(const sf::Time& elapsed) override;
     virtual void Draw() override;
-    int AddImageFromFile(const std::string& imageName, const std::string& fileName);
+
+public:
+    Game() = default;
+    ~Game() = default;
 };
 } // namespace snake
 #endif
