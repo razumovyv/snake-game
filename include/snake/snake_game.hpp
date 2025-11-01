@@ -22,7 +22,8 @@ private:
     std::unordered_map<snake::Fonts, sf::Font> m_fonts;
 
 private:
-    int AddTextureFromFile(const snake::Assets&, const std::string& fileName);
+    int AddTextureFromFile(const snake::Assets& assetID, const std::string& fileName);
+    int AddFontFromFile(const snake::Fonts& fontID, const std::string& fileName);
 
 protected:
     virtual void Init() override;
