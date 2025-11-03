@@ -1,4 +1,4 @@
-// File core_none_copyable.hpp --------------------------------------------
+// File none_copyable.hpp --------------------------------------------
 #ifndef CORE_NONECOPYABLE_HPP_
 #define CORE_NONECOPYABLE_HPP_
 
@@ -15,4 +15,4 @@ public:
 
 } // namespace core
 #endif //! CORE_NONECOPYABLE_HPP_
-// End of file core_none_copyable.hpp -------------------------------------
+// End of file none_copyable.hpp -------------------------------------

@@ -1,4 +1,4 @@
-#include <core/core_engine.hpp>
+#include <core/engine.hpp>
 
 namespace core {
 
@@ -46,7 +46,7 @@ void Engine::Update(const sf::Time& elapsed)
 void Engine::Render()
 {
     m_pWindow->clear();
-    m_game->Draw();
+    m_game->Draw(*m_pWindow);
     m_pWindow->display();
 }
 

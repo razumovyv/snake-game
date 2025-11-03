@@ -1,9 +1,9 @@
-// File core_engine.hpp --------------------------------------------
+// File engine.hpp --------------------------------------------
 #ifndef CORE_ENGINE_HPP_
 #define CORE_ENGINE_HPP_
 
-#include <core/core_game_interface.hpp>
-#include <core/core_none_copyable.hpp>
+#include <core/game_interface.hpp>
+#include <core/none_copyable.hpp>
 
 #include <SFML/Graphics.hpp>
 #include <SFML/System/String.hpp>
@@ -46,4 +46,4 @@ public:
 
 } // namespace core
 #endif //! CORE_ENGINE_HPP_
-// End of file core_engine.hpp -------------------------------------
+// End of file engine.hpp -------------------------------------

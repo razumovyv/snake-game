@@ -1,4 +1,4 @@
-// File snake_types.hpp --------------------------------
+// File types.hpp --------------------------------
 #ifndef SNAKE_TYPES_HPP_
 #define SNAKE_TYPES_HPP_
 namespace snake {
@@ -15,4 +15,4 @@ enum class Fonts : unsigned {
 
 } // namespace snake
 #endif // !SNAKE_TYPE_HPP_
-// End of file snake_types.hpp -------------------------
+// End of file types.hpp -------------------------
