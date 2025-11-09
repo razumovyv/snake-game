@@ -12,6 +12,7 @@
 #include <unordered_map>
 
 #include <core/game_interface.hpp>
+#include <core/assets_manager_base.hpp>
 
 #include <snake/types.hpp>
 
@@ -21,13 +22,9 @@ class Game : public core::IGame {
 private:
     const unsigned SPRITE_WiDTH = 32;
     const unsigned SPRITE_HEIGHT = 32;
+    core::AssetsManager<snake::Assets, sf::Texture> m_textures;
+    core::AssetsManager<snake::Fonts, sf::Font> m_fonts;
 
-    std::unordered_map<snake::Assets, sf::Texture> m_textures;
-    std::unordered_map<snake::Fonts, sf::Font> m_fonts;
-
-private:
-    int AddTextureFromFile(const snake::Assets& assetID, const std::string& fileName);
-    int AddFontFromFile(const snake::Fonts& fontID, const std::string& fileName);
 
 protected:
     virtual void Init() override;

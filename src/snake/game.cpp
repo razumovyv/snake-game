@@ -9,11 +9,11 @@ Game::Game()
 }
 void Game::Init()
 {
-    AddTextureFromFile(snake::Assets::HEAD, "assets/images/head.png");
-    AddTextureFromFile(snake::Assets::BODY, "assets/images/snake.png");
-    AddTextureFromFile(snake::Assets::FOOD, "assets/images/apple.png");
-    AddTextureFromFile(snake::Assets::FIELD, "assets/images/field.png");
-    AddFontFromFile(snake::Fonts::COMMON, "assets/fonts/SonicMovieLogoFont.ttf");
+    m_textures.addFromFile(snake::Assets::HEAD, "assets/images/head.png");
+    m_textures.addFromFile(snake::Assets::BODY, "assets/images/snake.png");
+    m_textures.addFromFile(snake::Assets::FOOD, "assets/images/apple.png");
+    m_textures.addFromFile(snake::Assets::FIELD, "assets/images/field.png");
+    m_fonts.addFromFile(snake::Fonts::COMMON, "assets/fonts/SonicMovieLogoFont.ttf");
 }
 
 void Game::Input(const std::optional<sf::Event>& event)
@@ -29,24 +29,6 @@ void Game::Update(const sf::Time& elapsed)
 
 void Game::Draw(sf::RenderWindow& window)
 {
-}
-
-int Game::AddTextureFromFile(const snake::Assets& assetID, const std::string& fileName)
-{
-    sf::Texture texture;
-    if (!texture.loadFromFile(fileName))
-        return -1;
-    m_textures.insert({ assetID, texture });
-    return 0;
-}
-
-int Game::AddFontFromFile(const snake::Fonts& fontID, const std::string& fileName)
-{
-    sf::Font font;
-    if (!font.openFromFile(fileName))
-        return -1;
-    m_fonts.insert({ fontID, font });
-    return 0;
 }
 
 } // namespace snake
