@@ -5,10 +5,12 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Font.hpp>
 
+#include <snake/types.hpp>
 
 #include <unordered_map>
 #include <string>
 #include <type_traits>
+#include <typeinfo>
 #include <iostream>
 
 namespace core {
@@ -26,23 +28,11 @@ public:
 };
 
 template <typename AssetId, typename AssetType>
-int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName){
-    AssetType asset;
-    bool result = false;
-    if (std::is_same<AssetType,sf::Texture>()){
-        std::cout << "Loading texture" ;
-        result = asset.loadFromFile(fileName);
-    } 
-    if (std::is_same<AssetType,sf::Font>()){
-        std::cout << "Loading fonts...\n" ;
-        result = asset.openFromFile(fileName);
+int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName){ 
+        AssetType asset(fileName);
+         m_conteiner.insert({assetId, asset});
+         return 0;
     }
-
-    if(!result) return -1;
-
-    m_conteiner.insert({assetId, asset});
-    return 0;
-}
 
 template <typename AssetId, typename AssetType>
 void AssetsManager<AssetId, AssetType>::eraseAsset(const AssetId& assetId){
