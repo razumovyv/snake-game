@@ -2,16 +2,8 @@
 #ifndef CORE_ASSETS_MANAGER_BASE_HPP_
 #define CORE_ASSETS_MANAGER_BASE_HPP_
 
-#include <SFML/Graphics/Texture.hpp>
-#include <SFML/Graphics/Font.hpp>
-
-#include <snake/types.hpp>
-
 #include <unordered_map>
 #include <string>
-#include <type_traits>
-#include <typeinfo>
-#include <iostream>
 
 namespace core {
 template <typename AssetId, typename AssetType>
