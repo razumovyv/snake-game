@@ -2,8 +2,14 @@
 #ifndef CORE_ASSETS_MANAGER_BASE_HPP_
 #define CORE_ASSETS_MANAGER_BASE_HPP_
 
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/Graphics/Font.hpp>
+#include <SFML/Audio/SoundBuffer.hpp>
+
 #include <unordered_map>
 #include <string>
+#include <type_traits>
+#include <iostream>
 
 namespace core {
 template <typename AssetId, typename AssetType>
@@ -21,7 +27,19 @@ public:
 
 template <typename AssetId, typename AssetType>
 int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName){ 
-        AssetType asset(fileName);
+        AssetType asset;
+        constexpr bool isFont = std::is_same<decltype(asset), sf::Font>();
+        bool result = false;
+
+        if constexpr(isFont) {
+            result = asset.openFromFile(fileName);
+            std::cout << "Font: " << fileName << " result:>>" << result << "\n";
+            
+        } else {
+            result = asset.loadFromFile(fileName);
+            std::cout << "Texture: " << fileName << " result:>>" << result << "\n";
+        }
+        if (!result) return -1;
          m_conteiner.insert({assetId, asset});
          return 0;
     }
