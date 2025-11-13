@@ -1,6 +1,6 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <iostream>
-#include <snake/game.hpp>
+#include "game.hpp"
 
 namespace snake {
 

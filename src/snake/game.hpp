@@ -14,7 +14,7 @@
 #include <core/game_interface.hpp>
 #include <core/assets_manager_base.hpp>
 
-#include <snake/types.hpp>
+#include "types.hpp"
 
 namespace snake {
 class Game : public core::IGame {
