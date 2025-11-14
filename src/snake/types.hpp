@@ -1,18 +1,20 @@
 // File types.hpp --------------------------------
 #ifndef SNAKE_TYPES_HPP_
 #define SNAKE_TYPES_HPP_
+
+#include <string>
+
 namespace snake {
-enum class Assets : unsigned {
-    HEAD = 1,
-    BODY,
-    FOOD,
-    FIELD
+struct Assets {
+    inline static const std::string HEAD = "HEAD";
+    inline static const std::string BODY = "BODY";
+    inline static const std::string FOOD = "FOOD";
+    inline static const std::string FIELD = "FIELD";
 };
 
-enum class Fonts : unsigned {
-    COMMON = 1,
+struct Fonts {
+    inline static const std::string DEFAULT = "DEFAULT";
 };
-
 } // namespace snake
 #endif // !SNAKE_TYPE_HPP_
 // End of file types.hpp -------------------------
