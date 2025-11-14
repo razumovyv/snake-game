@@ -10,8 +10,7 @@ set(CORE_SRC    ${ROOT_INC_DIR}/core/none_copyable.hpp
 
 source_group("" FILES ${CORE_SRC})
 
-set(GAME_SRC    ${ROOT_SRC_DIR}/core/engine.cpp
-                ${ROOT_SRC_DIR}/snake/game.hpp
+set(GAME_SRC    ${ROOT_SRC_DIR}/snake/game.hpp
                 ${ROOT_SRC_DIR}/snake/game.cpp
                 ${ROOT_SRC_DIR}/main.cpp
 ) 
