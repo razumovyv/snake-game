@@ -2,13 +2,23 @@
 #ifndef CORE_GAME_INTERFACE_HPP_
 #define CORE_GAME_INTERFACE_HPP_
 
+#include <optional>
+#include <string>
+
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/Window/Event.hpp>
-#include <optional>
+
+#include <core/assets_manager_base.hpp>
+
+
 
 namespace core {
 class IGame {
+
+protected:
+    AssetsManager<std::string, sf::Texture> m_textures;
+    AssetsManager<std::string, sf::Font> m_fonts;
 public:
     virtual ~IGame() = default;
 
