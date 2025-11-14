@@ -1,6 +1,6 @@
+#include "snake/game.hpp"
 #include <core/engine.hpp>
 #include <iostream>
-#include "snake/game.hpp"
 
 int main()
 {

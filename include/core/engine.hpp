@@ -2,7 +2,7 @@
 #ifndef CORE_ENGINE_HPP_
 #define CORE_ENGINE_HPP_
 
-#include <core/game_interface.hpp>
+#include <core/game_base.hpp>
 #include <core/none_copyable.hpp>
 
 #include <SFML/Graphics.hpp>
@@ -16,7 +16,7 @@ namespace core {
 class Engine {
 private:
     sf::RenderWindow* m_pWindow = nullptr;
-    IGame* m_game = nullptr;
+    GameBase* m_game = nullptr;
     bool m_isPlaying;
     static const sf::Time timePerFrame;
 
@@ -37,7 +37,7 @@ public:
         static Engine instance(width, height, title);
         return instance;
     }
-    int LoadGame(IGame* game);
+    int LoadGame(GameBase* game);
     void Play();
 
     ~Engine();

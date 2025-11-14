@@ -20,7 +20,7 @@ Engine::~Engine()
     m_game = nullptr;
 }
 
-int Engine::LoadGame(IGame* game)
+int Engine::LoadGame(GameBase* game)
 {
     m_game = game;
     if (!m_game)

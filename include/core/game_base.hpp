@@ -12,14 +12,14 @@
 #include <core/assets_manager_base.hpp>
 
 namespace core {
-class IGame {
+class GameBase {
 
 protected:
     AssetsManager<std::string, sf::Texture> m_textures;
     AssetsManager<std::string, sf::Font> m_fonts;
 
 public:
-    virtual ~IGame() = default;
+    virtual ~GameBase() = default;
 
     virtual void Init() = 0;
     virtual void Input(const std::optional<sf::Event>& event) = 0;

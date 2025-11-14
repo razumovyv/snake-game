@@ -11,12 +11,12 @@
 #include <string>
 #include <unordered_map>
 
-#include <core/game_interface.hpp>
+#include <core/game_base.hpp>
 
 #include "types.hpp"
 
 namespace snake {
-class Game : public core::IGame {
+class Game : public core::GameBase {
 
 private:
     const unsigned SPRITE_WiDTH = 32;
