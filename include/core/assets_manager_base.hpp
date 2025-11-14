@@ -7,9 +7,7 @@
 #include <SFML/Audio/SoundBuffer.hpp>
 
 #include <unordered_map>
-#include <string>
 #include <type_traits>
-#include <iostream>
 
 namespace core {
 template <typename AssetId, typename AssetType>
@@ -29,15 +27,19 @@ template <typename AssetId, typename AssetType>
 int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName){ 
         AssetType asset;
         constexpr bool isFont = std::is_same<decltype(asset), sf::Font>();
+        constexpr bool isTexture = std::is_same<decltype(asset), sf::Texture>();
+        constexpr bool isSoundBuffer = std::is_same<decltype(asset), sf::SoundBuffer>();
         bool result = false;
 
         if constexpr(isFont) {
             result = asset.openFromFile(fileName);
-            std::cout << "Font: " << fileName << " result:>>" << result << "\n";
             
-        } else {
+        } 
+        if constexpr(isTexture) {
             result = asset.loadFromFile(fileName);
-            std::cout << "Texture: " << fileName << " result:>>" << result << "\n";
+        }
+        if constexpr(isSoundBuffer) {
+            result = asset.loadFromFile(fileName);
         }
         if (!result) return -1;
          m_conteiner.insert({assetId, asset});
