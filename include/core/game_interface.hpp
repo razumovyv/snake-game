@@ -11,14 +11,13 @@
 
 #include <core/assets_manager_base.hpp>
 
-
-
 namespace core {
 class IGame {
 
 protected:
     AssetsManager<std::string, sf::Texture> m_textures;
     AssetsManager<std::string, sf::Font> m_fonts;
+
 public:
     virtual ~IGame() = default;
 

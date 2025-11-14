@@ -13,7 +13,6 @@
 
 #include <core/game_interface.hpp>
 
-
 #include "types.hpp"
 
 namespace snake {
@@ -22,8 +21,6 @@ class Game : public core::IGame {
 private:
     const unsigned SPRITE_WiDTH = 32;
     const unsigned SPRITE_HEIGHT = 32;
-    
-
 
 protected:
     virtual void Init() override;
