@@ -23,8 +23,8 @@ private:
     unsigned m_fieldHeight;
     const unsigned SPRITE_WiDTH = 32;
     const unsigned SPRITE_HEIGHT = 32;
-    const unsigned MAX_FIELD_WIDTH = 25;
-    const unsigned MAX_FIELD_HEIGHT = 25;
+    const unsigned MAX_FIELD_WIDTH = 32;
+    const unsigned MAX_FIELD_HEIGHT = 32;
 
 protected:
     virtual void Init() override;
