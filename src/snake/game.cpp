@@ -8,6 +8,10 @@ Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight)
     : m_fieldWidth(fieldWidth)
     , m_fieldHeight(fieldHeight)
 {
+    if (m_fieldWidth > MAX_FIELD_WIDTH)
+        m_fieldWidth = MAX_FIELD_WIDTH;
+    if (m_fieldHeight > MAX_FIELD_HEIGHT)
+        m_fieldHeight = MAX_FIELD_HEIGHT;
     windowWidth = m_fieldWidth * SPRITE_WiDTH;
     windowHeight = m_fieldHeight * SPRITE_HEIGHT;
 }
