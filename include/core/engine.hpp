@@ -16,7 +16,7 @@
 namespace core {
 class Engine {
 private:
-    sf::RenderWindow* m_pWindow = nullptr;
+    std::unique_ptr<sf::RenderWindow> m_pWindow;
     std::unique_ptr<GameBase> m_pGame;
     bool m_isPlaying;
     static const sf::Time timePerFrame;
@@ -41,7 +41,7 @@ public:
     int LoadGame(std::unique_ptr<GameBase> ptr);
     void Play();
 
-    ~Engine();
+    ~Engine() = default;
 
 }; // class Engine
 

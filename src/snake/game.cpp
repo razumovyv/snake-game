@@ -4,9 +4,14 @@
 
 namespace snake {
 
-Game::Game()
+Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight)
+    : m_fieldWidth(fieldWidth)
+    , m_fieldHeight(fieldHeight)
 {
+    windowWidth = m_fieldWidth * SPRITE_WiDTH;
+    windowHeight = m_fieldHeight * SPRITE_HEIGHT;
 }
+
 void Game::Init()
 {
     m_textures.addFromFile(Assets::HEAD, "assets/images/head.png");

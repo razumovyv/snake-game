@@ -15,16 +15,24 @@ namespace core {
 class GameBase {
 
 protected:
+    unsigned windowWidth = 800;
+    unsigned windowHeight = 600;
     AssetsManager<std::string, sf::Texture> m_textures;
     AssetsManager<std::string, sf::Font> m_fonts;
 
-public:
-    virtual ~GameBase() = default;
+protected:
+    void setWindowSize(const unsigned& width, const unsigned& height);
 
+public:
+    GameBase() = default;
+
+    virtual ~GameBase() = default;
     virtual void Init() = 0;
     virtual void Input(const std::optional<sf::Event>& event) = 0;
     virtual void Update(const sf::Time& elapsed) = 0;
     virtual void Draw(sf::RenderWindow& window) = 0;
+
+    const sf::Vector2u getWindowSize() const;
 };
 } // namespace core
 #endif

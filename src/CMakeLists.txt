@@ -4,6 +4,7 @@ set(TARGET_NAME ${PROJECT_NAME})
 
 set(CORE_SRC    ${ROOT_INC_DIR}/core/none_copyable.hpp
                 ${ROOT_INC_DIR}/core/game_base.hpp
+                ${ROOT_SRC_DIR}/core/game_base.cpp
                 ${ROOT_INC_DIR}/core/engine.hpp
                 ${ROOT_SRC_DIR}/core/engine.cpp
 ) 

@@ -19,8 +19,12 @@ namespace snake {
 class Game : public core::GameBase {
 
 private:
+    unsigned m_fieldWidth;
+    unsigned m_fieldHeight;
     const unsigned SPRITE_WiDTH = 32;
     const unsigned SPRITE_HEIGHT = 32;
+    const unsigned MAX_FIELD_WIDTH = 25;
+    const unsigned MAX_FIELD_HEIGHT = 25;
 
 protected:
     virtual void Init() override;
@@ -29,7 +33,8 @@ protected:
     virtual void Draw(sf::RenderWindow& window) override;
 
 public:
-    Game();
+    Game() = default;
+    Game(const unsigned& fieldWidth, const unsigned& fieldHeight);
     ~Game() = default;
 };
 } // namespace snake

@@ -10,13 +10,8 @@ Engine::Engine(const unsigned& width,
 {
     if (m_pWindow == nullptr) {
         m_isPlaying = false;
-        m_pWindow = new sf::RenderWindow(sf::VideoMode({ width, height }), title, sf::Style::Close);
+        m_pWindow = std::make_unique<sf::RenderWindow>(sf::VideoMode({ width, height }), title, sf::Style::Close);
     }
-}
-
-Engine::~Engine()
-{
-    delete m_pWindow;
 }
 
 int Engine::LoadGame(std::unique_ptr<GameBase> ptr)
@@ -24,7 +19,9 @@ int Engine::LoadGame(std::unique_ptr<GameBase> ptr)
     if (ptr == nullptr)
         return -1;
     m_pGame = std::move(ptr);
+    m_pWindow->setSize(m_pGame->getWindowSize());
     m_pGame->Init();
+
     return 0;
 }
 
