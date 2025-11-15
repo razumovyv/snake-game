@@ -17,15 +17,14 @@ Engine::Engine(const unsigned& width,
 Engine::~Engine()
 {
     delete m_pWindow;
-    m_game = nullptr;
 }
 
-int Engine::LoadGame(GameBase* game)
+int Engine::LoadGame(std::unique_ptr<GameBase> ptr)
 {
-    m_game = game;
-    if (!m_game)
+    if (ptr == nullptr)
         return -1;
-    m_game->Init();
+    m_pGame = std::move(ptr);
+    m_pGame->Init();
     return 0;
 }
 
@@ -36,17 +35,17 @@ void Engine::Input()
             m_isPlaying = false;
             m_pWindow->close();
         }
-        m_game->Input(event);
+        m_pGame->Input(event);
     }
 }
 void Engine::Update(const sf::Time& elapsed)
 {
-    m_game->Update(elapsed);
+    m_pGame->Update(elapsed);
 }
 void Engine::Render()
 {
     m_pWindow->clear();
-    m_game->Draw(*m_pWindow);
+    m_pGame->Draw(*m_pWindow);
     m_pWindow->display();
 }
 

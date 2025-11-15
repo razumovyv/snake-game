@@ -9,6 +9,7 @@
 #include <SFML/System/String.hpp>
 #include <SFML/System/Time.hpp>
 
+#include <memory>
 #include <string>
 #include <unordered_map>
 
@@ -16,7 +17,7 @@ namespace core {
 class Engine {
 private:
     sf::RenderWindow* m_pWindow = nullptr;
-    GameBase* m_game = nullptr;
+    std::unique_ptr<GameBase> m_pGame;
     bool m_isPlaying;
     static const sf::Time timePerFrame;
 
@@ -37,7 +38,7 @@ public:
         static Engine instance(width, height, title);
         return instance;
     }
-    int LoadGame(GameBase* game);
+    int LoadGame(std::unique_ptr<GameBase> ptr);
     void Play();
 
     ~Engine();

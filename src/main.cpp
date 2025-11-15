@@ -1,12 +1,13 @@
 #include "snake/game.hpp"
 #include <core/engine.hpp>
 #include <iostream>
+#include <memory>
 
 int main()
 {
-    snake::Game game;
+
     core::Engine& box = core::Engine::Create(800u, 600u, L"Змейка");
-    box.LoadGame(&game);
+    box.LoadGame(std::make_unique<snake::Game>());
     box.Play();
     return 0;
 }
