@@ -4,16 +4,13 @@
 
 namespace snake {
 
-Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight)
-    : m_fieldWidth(fieldWidth)
-    , m_fieldHeight(fieldHeight)
+Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight, const unsigned& tileSize, const sf::String& title)
+    : m_filed(fieldWidth, fieldHeight, tileSize)
+    , score(0)
 {
-    if (m_fieldWidth > MAX_FIELD_WIDTH)
-        m_fieldWidth = MAX_FIELD_WIDTH;
-    if (m_fieldHeight > MAX_FIELD_HEIGHT)
-        m_fieldHeight = MAX_FIELD_HEIGHT;
-    windowWidth = m_fieldWidth * SPRITE_WiDTH;
-    windowHeight = m_fieldHeight * SPRITE_HEIGHT;
+    windowWidth = fieldWidth * tileSize;
+    windowHeight = fieldHeight * tileSize;
+    windowTitle = title;
 }
 
 void Game::Init()
@@ -23,6 +20,8 @@ void Game::Init()
     m_textures.addFromFile(Assets::FOOD, "assets/images/apple.png");
     m_textures.addFromFile(Assets::FIELD, "assets/images/field.png");
     m_fonts.addFromFile(Fonts::DEFAULT, "assets/fonts/SonicMovieLogoFont.ttf");
+
+    m_filed.setTexture(&(m_textures.getAsset(Assets::FIELD)));
 }
 
 void Game::Input(const std::optional<sf::Event>& event)
@@ -36,8 +35,9 @@ void Game::Update(const sf::Time& elapsed)
 {
 }
 
-void Game::Draw(sf::RenderWindow& window)
+void Game::Draw(std::unique_ptr<sf::RenderWindow>& pWindow)
 {
+    m_filed.Draw(pWindow);
 }
 
 } // namespace snake

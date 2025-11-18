@@ -13,28 +13,25 @@
 
 #include <core/game_base.hpp>
 
+#include "game_field.hpp"
 #include "types.hpp"
 
 namespace snake {
 class Game : public core::GameBase {
 
 private:
-    unsigned m_fieldWidth;
-    unsigned m_fieldHeight;
-    const unsigned SPRITE_WiDTH = 32;
-    const unsigned SPRITE_HEIGHT = 32;
-    const unsigned MAX_FIELD_WIDTH = 32;
-    const unsigned MAX_FIELD_HEIGHT = 32;
+    unsigned score;
+    GameField m_filed;
 
 protected:
     virtual void Init() override;
     virtual void Input(const std::optional<sf::Event>& event) override;
     virtual void Update(const sf::Time& elapsed) override;
-    virtual void Draw(sf::RenderWindow& window) override;
+    virtual void Draw(std::unique_ptr<sf::RenderWindow>& pWindow) override;
 
 public:
     Game() = default;
-    Game(const unsigned& fieldWidth, const unsigned& fieldHeight);
+    Game(const unsigned& fieldWidth, const unsigned& fieldHeight, const unsigned& tileSize, const sf::String& title);
     ~Game() = default;
 };
 } // namespace snake
