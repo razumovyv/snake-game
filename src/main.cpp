@@ -6,8 +6,8 @@
 int main()
 {
 
-    core::Engine& box = core::Engine::Create(800u, 600u, L"Змейка");
-    box.LoadGame(std::make_unique<snake::Game>(25u, 18u));
+    core::Engine& box = core::Engine::Create();
+    box.LoadGame(std::make_unique<snake::Game>(25u, 16u, 32u, L"Змейка"));
     box.Play();
     return 0;
 }

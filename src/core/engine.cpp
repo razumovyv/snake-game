@@ -1,16 +1,15 @@
 #include <core/engine.hpp>
+#include <iostream>
 
 namespace core {
 
 const sf::Time Engine::timePerFrame = sf::seconds(1.0f / 60.0f);
 
-Engine::Engine(const unsigned& width,
-    const unsigned& height,
-    const sf::String& title)
+Engine::Engine()
 {
     if (m_pWindow == nullptr) {
         m_isPlaying = false;
-        m_pWindow = std::make_unique<sf::RenderWindow>(sf::VideoMode({ width, height }), title, sf::Style::Close);
+        m_pWindow = std::make_unique<sf::RenderWindow>();
     }
 }
 
@@ -19,7 +18,6 @@ int Engine::LoadGame(std::unique_ptr<GameBase> ptr)
     if (ptr == nullptr)
         return -1;
     m_pGame = std::move(ptr);
-    m_pWindow->setSize(m_pGame->getWindowSize());
     m_pGame->Init();
 
     return 0;
@@ -42,12 +40,13 @@ void Engine::Update(const sf::Time& elapsed)
 void Engine::Render()
 {
     m_pWindow->clear();
-    m_pGame->Draw(*m_pWindow);
+    m_pGame->Draw(m_pWindow);
     m_pWindow->display();
 }
 
 void Engine::Play()
 {
+    m_pWindow->create(sf::VideoMode(m_pGame->getWindowSize()), m_pGame->getWindowTitle(), sf::Style::Close);
     m_isPlaying = true;
     sf::Clock clock;
     sf::Time timeFrameLastUpdate = sf::Time::Zero;

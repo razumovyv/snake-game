@@ -22,10 +22,7 @@ private:
     static const sf::Time timePerFrame;
 
 private:
-    Engine() = default;
-    Engine(const unsigned& width,
-        const unsigned& height,
-        const sf::String& title);
+    Engine();
     void Input();
     void Update(const sf::Time& elapsed);
     void Render();
@@ -35,7 +32,7 @@ public:
         const unsigned& height = 600u,
         const sf::String& title = L"Игра")
     {
-        static Engine instance(width, height, title);
+        static Engine instance;
         return instance;
     }
     int LoadGame(std::unique_ptr<GameBase> ptr);
