@@ -12,4 +12,9 @@ const sf::Vector2u GameBase::getWindowSize() const
     return sf::Vector2u(windowWidth, windowHeight);
 }
 
+const sf::String GameBase::getWindowTitle() const
+{
+    return windowTitle;
+}
+
 } // namescapce core
