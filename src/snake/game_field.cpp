@@ -1,5 +1,6 @@
 // File game_field.cpp ------------------
 #include "game_field.hpp"
+#include <iostream>
 namespace snake {
 
 GameField::GameField(const unsigned& width, const unsigned& height, const unsigned& tileSize = 32)
@@ -34,13 +35,11 @@ const unsigned GameField::getTileSize() const
     return m_tileSize;
 }
 
-void GameField::setTexture(const sf::Texture* texture)
+void GameField::setFieldTexture(const sf::Vector2u position, const sf::Texture* texture)
 {
-
-    for (auto row = m_fieldMatrix.begin(); row != m_fieldMatrix.end(); ++row) {
-        for (auto tile = row->begin(); tile != row->end(); ++tile) {
-            tile->setTexture(texture);
-        }
+    if ((position.x <= m_fieldWidth) && (position.y <= m_fieldHeight)) {
+        (m_fieldMatrix.at(position.x)).at(position.y).setTexture(texture);
+        // std::cout << "setFieldTexture" << std::endl;
     }
 }
 

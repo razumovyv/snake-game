@@ -21,6 +21,7 @@ class Game : public core::GameBase {
 
 private:
     unsigned score;
+    std::vector<std::vector<unsigned>> m_fieldState;
     GameField m_filed;
 
 protected:

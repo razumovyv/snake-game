@@ -6,6 +6,7 @@ namespace snake {
 
 Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight, const unsigned& tileSize, const sf::String& title)
     : m_filed(fieldWidth, fieldHeight, tileSize)
+    , m_fieldState(fieldWidth, std::vector<unsigned>(fieldHeight, 0u))
     , score(0)
 {
     windowWidth = fieldWidth * tileSize;
@@ -21,7 +22,11 @@ void Game::Init()
     m_textures.addFromFile(Assets::FIELD, "assets/images/field.png");
     m_fonts.addFromFile(Fonts::DEFAULT, "assets/fonts/SonicMovieLogoFont.ttf");
 
-    m_filed.setTexture(&(m_textures.getAsset(Assets::FIELD)));
+    for (size_t i = 0; i < m_fieldState.size(); ++i) {
+        for (size_t j = 0; j < (m_fieldState.at(i)).size(); ++j) {
+            m_filed.setFieldTexture(sf::Vector2u(i, j), &(m_textures.getAsset(Assets::FIELD)));
+        }
+    }
 }
 
 void Game::Input(const std::optional<sf::Event>& event)

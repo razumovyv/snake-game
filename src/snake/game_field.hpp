@@ -27,7 +27,7 @@ public:
     void setFieldSize(const unsigned& width, const unsigned& height);
     const sf::Vector2u getFieldSize() const;
     const unsigned getTileSize() const;
-    void setTexture(const sf::Texture* texture);
+    void setFieldTexture(const sf::Vector2u position, const sf::Texture* texture);
     void Draw(std::unique_ptr<sf::RenderWindow>& pWindow);
 };
 
