@@ -39,7 +39,6 @@ void GameField::setFieldTexture(const sf::Vector2u position, const sf::Texture* 
 {
     if ((position.x <= m_fieldWidth) && (position.y <= m_fieldHeight)) {
         (m_fieldMatrix.at(position.x)).at(position.y).setTexture(texture);
-        // std::cout << "setFieldTexture" << std::endl;
     }
 }
 
@@ -50,7 +49,6 @@ void GameField::Draw(std::unique_ptr<sf::RenderWindow>& pWindow)
             pWindow->draw(tile);
         }
     }
-    // pWindow->draw(*(m_fieldShape.get()));
 }
 
 } // namespace snake
