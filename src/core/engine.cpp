@@ -2,71 +2,71 @@
 
 namespace core {
 
-const sf::Time Engine::timePerFrame = sf::seconds(1.0f / 60.0f);
+const sf::Time Engine::timePerFrame_ = sf::seconds(1.0f / 60.0f);
 
 Engine::Engine(const unsigned& width,
     const unsigned& height,
     const sf::String& title)
 {
-    if (m_pWindow == nullptr) {
-        m_isPlaying = false;
-        m_pWindow = new sf::RenderWindow(sf::VideoMode({ width, height }), title, sf::Style::Close);
+    if (pWindow_ == nullptr) {
+        isPlaying_ = false;
+        pWindow_ = new sf::RenderWindow(sf::VideoMode({ width, height }), title, sf::Style::Close);
     }
 }
 
 Engine::~Engine()
 {
-    delete m_pWindow;
-    m_game = nullptr;
+    delete pWindow_;
+    game_ = nullptr;
 }
 
-int Engine::LoadGame(IGame* game)
+int Engine::loadGame(IGame* game)
 {
-    m_game = game;
-    if (!m_game)
+    game_ = game;
+    if (!game_)
         return -1;
-    m_game->Init();
+    game_->init();
     return 0;
 }
 
-void Engine::Input()
+void Engine::input()
 {
-    while (const std::optional event = m_pWindow->pollEvent()) {
+    while (const std::optional event = pWindow_->pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
-            m_isPlaying = false;
-            m_pWindow->close();
+            isPlaying_ = false;
+            pWindow_->close();
         }
-        m_game->Input(event);
+        game_->input(event);
     }
 }
-void Engine::Update(const sf::Time& elapsed)
+void Engine::update(const sf::Time& elapsed)
 {
-    m_game->Update(elapsed);
+    game_->update(elapsed);
 }
-void Engine::Render()
+void Engine::render()
 {
-    m_pWindow->clear();
-    m_game->Draw(*m_pWindow);
-    m_pWindow->display();
+    pWindow_->clear();
+    game_->draw(*pWindow_);
+    pWindow_->display();
 }
 
-void Engine::Play()
+void Engine::play()
 {
-    m_isPlaying = true;
+    isPlaying_ = true;
     sf::Clock clock;
     sf::Time timeFrameLastUpdate = sf::Time::Zero;
-    while (m_isPlaying && m_pWindow->isOpen()) {
+    while (isPlaying_ && pWindow_->isOpen()) {
         sf::Time elapseTime = clock.restart();
         timeFrameLastUpdate += elapseTime;
 
-        Input();
+        input();
 
-        while (timeFrameLastUpdate > timePerFrame) {
-            timeFrameLastUpdate -= timePerFrame;
-            Update(timePerFrame);
+        while (timeFrameLastUpdate > timePerFrame_) {
+            timeFrameLastUpdate -= timePerFrame_;
+            update(timePerFrame_);
         }
 
-        Render();
+        render();
     }
 }
 

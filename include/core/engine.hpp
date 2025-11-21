@@ -15,30 +15,30 @@
 namespace core {
 class Engine {
 private:
-    sf::RenderWindow* m_pWindow = nullptr;
-    IGame* m_game = nullptr;
-    bool m_isPlaying;
-    static const sf::Time timePerFrame;
+    sf::RenderWindow* pWindow_ = nullptr;
+    IGame* game_ = nullptr;
+    bool isPlaying_;
+    static const sf::Time timePerFrame_;
 
 private:
     Engine() = default;
     Engine(const unsigned& width,
         const unsigned& height,
         const sf::String& title);
-    void Input();
-    void Update(const sf::Time& elapsed);
-    void Render();
+    void input();
+    void update(const sf::Time& elapsed);
+    void render();
 
 public:
-    static Engine& Create(const unsigned& width = 800u,
+    static Engine& create(const unsigned& width = 800u,
         const unsigned& height = 600u,
         const sf::String& title = L"Игра")
     {
         static Engine instance(width, height, title);
         return instance;
     }
-    int LoadGame(IGame* game);
-    void Play();
+    int loadGame(IGame* game);
+    void play();
 
     ~Engine();
 

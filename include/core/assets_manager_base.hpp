@@ -2,18 +2,18 @@
 #ifndef CORE_ASSETS_MANAGER_BASE_HPP_
 #define CORE_ASSETS_MANAGER_BASE_HPP_
 
+#include <type_traits>
+#include <unordered_map>
+
 #include <SFML/Audio/SoundBuffer.hpp>
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Texture.hpp>
-
-#include <type_traits>
-#include <unordered_map>
 
 namespace core {
 template <typename AssetId, typename AssetType>
 class AssetsManager {
 private:
-    std::unordered_map<AssetId, AssetType> m_conteiner;
+    std::unordered_map<AssetId, AssetType> conteiner_;
 
 public:
     int addFromFile(const AssetId& assetId, const std::string& fileName);
@@ -43,20 +43,20 @@ int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const
     }
     if (!result)
         return -1;
-    m_conteiner.insert({ assetId, asset });
+    conteiner_.insert({ assetId, asset });
     return 0;
 }
 
 template <typename AssetId, typename AssetType>
 void AssetsManager<AssetId, AssetType>::eraseAsset(const AssetId& assetId)
 {
-    m_conteiner.erase(assetId);
+    conteiner_.erase(assetId);
 }
 
 template <typename AssetId, typename AssetType>
 const AssetType& AssetsManager<AssetId, AssetType>::getAsset(const AssetId& assetId) const&
 {
-    return m_conteiner.at(assetId);
+    return conteiner_.at(assetId);
 }
 
 } // namespace core
