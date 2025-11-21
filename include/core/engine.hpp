@@ -28,9 +28,7 @@ private:
     void Render();
 
 public:
-    static Engine& Create(const unsigned& width = 800u,
-        const unsigned& height = 600u,
-        const sf::String& title = L"Игра")
+    static Engine& Create()
     {
         static Engine instance;
         return instance;

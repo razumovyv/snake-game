@@ -22,9 +22,6 @@ GameField::GameField(const unsigned& width, const unsigned& height, const unsign
         ++row_index;
     }
 }
-void GameField::setFieldSize(const unsigned& width, const unsigned& height)
-{
-}
 const sf::Vector2u GameField::getFieldSize() const
 {
     return sf::Vector2u({ m_fieldWidth, m_fieldHeight });

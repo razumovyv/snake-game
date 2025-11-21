@@ -24,7 +24,6 @@ public:
     GameField() = default;
     GameField(const unsigned& width, const unsigned& height, const unsigned& tileSize);
     ~GameField() = default;
-    void setFieldSize(const unsigned& width, const unsigned& height);
     const sf::Vector2u getFieldSize() const;
     const unsigned getTileSize() const;
     void setFieldTexture(const sf::Vector2u position, const sf::Texture* texture);

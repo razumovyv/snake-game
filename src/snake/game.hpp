@@ -13,6 +13,7 @@
 
 #include <core/game_base.hpp>
 
+#include "entity.hpp"
 #include "game_field.hpp"
 #include "types.hpp"
 
@@ -21,8 +22,10 @@ class Game : public core::GameBase {
 
 private:
     unsigned score;
-    std::vector<std::vector<unsigned>> m_fieldState;
+    std::unordered_map<Entities, std::string> m_textureIds;
+    std::vector<std::vector<Entities>> m_fieldState;
     GameField m_filed;
+    std::vector<Entity> m_snakeEntity;
 
 protected:
     virtual void Init() override;

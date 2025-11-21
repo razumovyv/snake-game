@@ -15,6 +15,13 @@ struct Assets {
 struct Fonts {
     inline static const std::string DEFAULT = "DEFAULT";
 };
+
+enum class Entities {
+    FIELD = 0,
+    HEAD = 10,
+    BODY = 11,
+    FOOD = 20
+};
 } // namespace snake
 #endif // !SNAKE_TYPE_HPP_
 // End of file types.hpp -------------------------

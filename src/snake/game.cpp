@@ -5,9 +5,16 @@
 namespace snake {
 
 Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight, const unsigned& tileSize, const sf::String& title)
-    : m_filed(fieldWidth, fieldHeight, tileSize)
-    , m_fieldState(fieldWidth, std::vector<unsigned>(fieldHeight, 0u))
-    , score(0)
+    : score(0)
+    , m_textureIds {
+        { Entities::FIELD, Assets::FIELD },
+        { Entities::HEAD, Assets::HEAD },
+        { Entities::BODY, Assets::BODY },
+        { Entities::FOOD, Assets::FOOD }
+    }
+    , m_fieldState(fieldWidth, std::vector<Entities>(fieldHeight, Entities::FIELD))
+    , m_filed(fieldWidth, fieldHeight, tileSize)
+    , m_snakeEntity(1, Entity(Entities::HEAD, sf::Vector2u(fieldWidth / 2, fieldHeight / 2)))
 {
     windowWidth = fieldWidth * tileSize;
     windowHeight = fieldHeight * tileSize;
@@ -16,15 +23,17 @@ Game::Game(const unsigned& fieldWidth, const unsigned& fieldHeight, const unsign
 
 void Game::Init()
 {
-    m_textures.addFromFile(Assets::HEAD, "assets/images/head.png");
-    m_textures.addFromFile(Assets::BODY, "assets/images/snake.png");
-    m_textures.addFromFile(Assets::FOOD, "assets/images/apple.png");
-    m_textures.addFromFile(Assets::FIELD, "assets/images/field.png");
+    m_textures.addFromFile(m_textureIds.at(Entities::HEAD), "assets/images/head.png");
+    m_textures.addFromFile(m_textureIds.at(Entities::BODY), "assets/images/snake.png");
+    m_textures.addFromFile(m_textureIds.at(Entities::FOOD), "assets/images/apple.png");
+    m_textures.addFromFile(m_textureIds.at(Entities::FIELD), "assets/images/field.png");
     m_fonts.addFromFile(Fonts::DEFAULT, "assets/fonts/SonicMovieLogoFont.ttf");
 
     for (size_t i = 0; i < m_fieldState.size(); ++i) {
         for (size_t j = 0; j < (m_fieldState.at(i)).size(); ++j) {
-            m_filed.setFieldTexture(sf::Vector2u(i, j), &(m_textures.getAsset(Assets::FIELD)));
+            sf::Vector2u position(i, j);
+            std::string entityTextureId = m_textureIds.at(m_fieldState[i][j]);
+            m_filed.setFieldTexture(position, &(m_textures.getAsset(entityTextureId)));
         }
     }
 }

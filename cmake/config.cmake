@@ -27,11 +27,11 @@ else()
     return()
 endif()
 
-#if(NOT MSVC)
-#    add_compile_options(
-#        -Werror
-#
-#        -Wall
+if(NOT MSVC)
+    add_compile_options(
+        -Werror
+
+        -Wall
 #        -Wextra
 #        -Wpedantic
 #
@@ -47,5 +47,5 @@ endif()
 #        -Wredundant-decls
 #        -Wsign-conversion
 #        -Wsign-promo
-#   )
-#endif()
+   )
+endif()
