@@ -2,7 +2,7 @@
 #ifndef SNAKE_GAME_HPP_
 #define SNAKE_GAME_HPP_
 
-#include <core/game_interface.hpp>
+#include <core/game_base.hpp>
 
 #include <string>
 #include <unordered_map>
@@ -16,11 +16,10 @@
 #include "types.hpp"
 
 namespace snake {
-class Game : public core::IGame {
+class Game : public core::GameBase {
 
 private:
-    const unsigned SPRITE_WiDTH_ = 32;
-    const unsigned SPRITE_HEIGHT_ = 32;
+    const unsigned TILE_SIZE_;
 
 protected:
     virtual void init() override;
@@ -29,7 +28,8 @@ protected:
     virtual void draw(sf::RenderWindow& window) override;
 
 public:
-    Game();
+    Game() = delete;
+    Game(const unsigned& width, const unsigned& height, const sf::String& title);
     ~Game() = default;
 };
 } // namespace snake

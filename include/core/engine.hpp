@@ -2,45 +2,41 @@
 #ifndef CORE_ENGINE_HPP_
 #define CORE_ENGINE_HPP_
 
-#include <core/game_interface.hpp>
+#include <core/assets_manager_base.hpp>
+#include <core/game_base.hpp>
 #include <core/none_copyable.hpp>
 
 #include <SFML/Graphics.hpp>
 #include <SFML/System/String.hpp>
 #include <SFML/System/Time.hpp>
 
+#include <memory>
 #include <string>
 #include <unordered_map>
 
 namespace core {
-class Engine {
+class Engine : private NoneCopyable {
 private:
-    sf::RenderWindow* pWindow_ = nullptr;
-    IGame* game_ = nullptr;
+    std::unique_ptr<sf::RenderWindow> pWindow_;
+    GameBase& game_;
     bool isPlaying_;
     static const sf::Time timePerFrame_;
 
 private:
-    Engine() = default;
-    Engine(const unsigned& width,
-        const unsigned& height,
-        const sf::String& title);
+    Engine() = delete;
+    Engine(GameBase& game);
     void input();
     void update(const sf::Time& elapsed);
     void render();
 
 public:
-    static Engine& create(const unsigned& width = 800u,
-        const unsigned& height = 600u,
-        const sf::String& title = L"Игра")
+    ~Engine() = default;
+    static Engine& create(GameBase& game)
     {
-        static Engine instance(width, height, title);
+        static Engine instance(game);
         return instance;
     }
-    int loadGame(IGame* game);
     void play();
-
-    ~Engine();
 
 }; // class Engine
 
