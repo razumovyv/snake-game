@@ -14,6 +14,11 @@
 #include <SFML/Window/Event.hpp>
 
 namespace core {
+enum class GameState {
+    RANING = 1,
+    PAUSEED = 2,
+    GAME_OVER = 3
+};
 class GameBase {
 
 protected:
@@ -22,6 +27,9 @@ protected:
     AssetsManager<std::string, sf::Texture> textures_;
     AssetsManager<std::string, sf::Font> fonts_;
     sf::RenderTexture frame_;
+    GameState state_;
+
+protected:
     GameBase() = delete;
     GameBase(const sf::String& title, const sf::VideoMode& mode);
 

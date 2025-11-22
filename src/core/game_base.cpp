@@ -5,6 +5,7 @@ GameBase::GameBase(const sf::String& title, const sf::VideoMode& mode)
     : title_(title)
     , videoMode_(mode)
     , frame_(mode.size)
+    , state_(GameState::GAME_OVER)
 {
 }
 const sf::String GameBase::getTitle() const
