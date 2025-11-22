@@ -11,11 +11,11 @@ Game::Game(const unsigned& width, const unsigned& height, const sf::String& titl
 }
 void Game::init()
 {
-    // textures_.addFromFile(Assets::HEAD, "assets/images/head.png");
-    // textures_.addFromFile(Assets::BODY, "assets/images/snake.png");
-    // textures_.addFromFile(Assets::FOOD, "assets/images/apple.png");
-    // textures_.addFromFile(Assets::FIELD, "assets/images/field.png");
-    // fonts_.addFromFile(Fonts::DEFAULT, "assets/fonts/SonicMovieLogoFont.ttf");
+    textures_.addFromFile(Assets::HEAD, "assets/images/head.png");
+    textures_.addFromFile(Assets::BODY, "assets/images/snake.png");
+    textures_.addFromFile(Assets::FOOD, "assets/images/apple.png");
+    textures_.addFromFile(Assets::FIELD, "assets/images/field.png");
+    fonts_.addFromFile(Fonts::DEFAULT, "assets/fonts/SonicMovieLogoFont.ttf");
 }
 
 void Game::input(const std::optional<sf::Event>& event)

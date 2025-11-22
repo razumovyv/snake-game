@@ -1,11 +1,13 @@
-#include "snake/game.hpp"
-#include <core/engine.hpp>
 #include <iostream>
+#include <memory>
+
+#include <core/engine.hpp>
+
+#include "snake/game.hpp"
 
 int main()
 {
-    snake::Game game(800u, 600u, L"Змейка");
-    core::Engine& box = core::Engine::create(game);
+    core::Engine& box = core::Engine::create(std::make_shared<snake::Game>(800u, 600u, L"Змейка"));
     box.play();
     return 0;
 }
