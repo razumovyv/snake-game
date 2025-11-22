@@ -8,6 +8,9 @@ Game::Game(const unsigned& width, const unsigned& height, const sf::String& titl
     : GameBase(title, sf::VideoMode({ width, height }))
     , TILE_SIZE_(32u)
 {
+    sf::Vector2u newSize((videoMode_.size.x / TILE_SIZE_) * TILE_SIZE_, (videoMode_.size.y / TILE_SIZE_) * TILE_SIZE_);
+    if (!frame_.resize(newSize))
+        std::cerr << "Can not resize Game::frame_" << std::endl;
 }
 void Game::init()
 {
@@ -29,8 +32,13 @@ void Game::update(const sf::Time& elapsed)
 {
 }
 
-void Game::draw(sf::RenderWindow& window)
+void Game::draw()
 {
+    frame_.clear(sf::Color::Red);
+
+    // TODO draw sceen
+
+    frame_.display();
 }
 
 } // namespace snake

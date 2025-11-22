@@ -25,7 +25,7 @@ protected:
     virtual void init() override;
     virtual void input(const std::optional<sf::Event>& event) override;
     virtual void update(const sf::Time& elapsed) override;
-    virtual void draw(sf::RenderWindow& window) override;
+    virtual void draw() override;
 
 public:
     Game() = delete;

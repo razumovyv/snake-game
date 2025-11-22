@@ -19,14 +19,12 @@ class Engine : private NoneCopyable {
 private:
     std::shared_ptr<GameBase> game_;
     std::unique_ptr<sf::RenderWindow> pWindow_;
-    // GameBase& game_;
-
+    sf::Sprite screen_;
     bool isPlaying_;
     static const sf::Time timePerFrame_;
 
 private:
     Engine() = delete;
-    // Engine(GameBase& game);
     Engine(std::shared_ptr<GameBase> game);
     void input();
     void update(const sf::Time& elapsed);
@@ -34,7 +32,6 @@ private:
 
 public:
     ~Engine() = default;
-    // static Engine& create(GameBase& game)
     static Engine& create(std::shared_ptr<GameBase> game)
     {
         static Engine instance(game);

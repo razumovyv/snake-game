@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 
+#include <SFML/Graphics/RenderTexture.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/String.hpp>
 #include <SFML/System/Time.hpp>
@@ -20,6 +21,7 @@ protected:
     sf::VideoMode videoMode_;
     AssetsManager<std::string, sf::Texture> textures_;
     AssetsManager<std::string, sf::Font> fonts_;
+    sf::RenderTexture frame_;
     GameBase() = delete;
     GameBase(const sf::String& title, const sf::VideoMode& mode);
 
@@ -28,11 +30,12 @@ public:
     virtual void init() = 0;
     virtual void input(const std::optional<sf::Event>& event) = 0;
     virtual void update(const sf::Time& elapsed) = 0;
-    virtual void draw(sf::RenderWindow& window) = 0;
+    virtual void draw() = 0;
 
 public:
     const sf::String getTitle() const;
     const sf::VideoMode getVideoMode() const;
+    const sf::Texture& getRenderTexture() const;
 };
 } // namespace core
 #endif

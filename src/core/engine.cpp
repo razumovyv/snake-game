@@ -8,9 +8,15 @@ const sf::Time Engine::timePerFrame_ = sf::seconds(1.0f / 60.0f);
 Engine::Engine(std::shared_ptr<GameBase> game)
     : game_(game)
     , pWindow_(std::make_unique<sf::RenderWindow>(game_->getVideoMode(), game_->getTitle(), sf::Style::Close))
-    //, game_(game)
+    , screen_(game_->getRenderTexture())
     , isPlaying_(false)
 {
+    sf::Vector2u windowSize = pWindow_->getSize();
+    sf::Vector2u gameFrameSize = screen_.getTexture().getSize();
+    sf::Vector2f newSceenPosition((static_cast<float>(windowSize.x - gameFrameSize.x) / 2),
+        (static_cast<float>(windowSize.y - gameFrameSize.y) / 2));
+    screen_.setPosition(newSceenPosition);
+    game_->init();
 }
 
 void Engine::input()
@@ -29,8 +35,10 @@ void Engine::update(const sf::Time& elapsed)
 }
 void Engine::render()
 {
+    game_->draw();
     pWindow_->clear();
-    game_->draw(*pWindow_);
+    screen_.setTexture(game_->getRenderTexture());
+    pWindow_->draw(screen_);
     pWindow_->display();
 }
 
