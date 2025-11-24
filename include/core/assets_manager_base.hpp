@@ -16,7 +16,7 @@ private:
     std::unordered_map<AssetId, AssetType> conteiner_;
 
 public:
-    int addFromFile(const AssetId& assetId, const std::string& fileName);
+    bool addFromFile(const AssetId& assetId, const std::string& fileName);
     void eraseAsset(const AssetId& assetId);
     const AssetType& getAsset(const AssetId& assetId) const&;
     AssetsManager() = default;
@@ -24,7 +24,7 @@ public:
 };
 
 template <typename AssetId, typename AssetType>
-int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName)
+bool AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName)
 {
     AssetType asset;
     constexpr bool isFont = std::is_same<decltype(asset), sf::Font>();
@@ -42,9 +42,9 @@ int AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const
         result = asset.loadFromFile(fileName);
     }
     if (!result)
-        return -1;
+        return false;
     conteiner_.insert({ assetId, asset });
-    return 0;
+    return true;
 }
 
 template <typename AssetId, typename AssetType>
