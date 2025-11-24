@@ -6,6 +6,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Image.hpp>
@@ -13,13 +14,19 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/System/String.hpp>
 
+#include "game_field.hpp"
 #include "types.hpp"
 
 namespace snake {
 class Game : public core::GameBase {
 
 private:
-    const unsigned TILE_SIZE_;
+    unsigned tileSize_ { 32u };
+    unsigned fieldRowCount_ { 0 };
+    unsigned filedColumnCount_ { 0 };
+
+    GameField field_;
+    // std::vector<std::vector<GameTile>> gameField_;
 
 protected:
     virtual void init() override;
