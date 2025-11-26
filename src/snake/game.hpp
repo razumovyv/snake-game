@@ -2,8 +2,6 @@
 #ifndef SNAKE_GAME_HPP_
 #define SNAKE_GAME_HPP_
 
-#include <core/game_base.hpp>
-
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -14,11 +12,15 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/System/String.hpp>
 
+#include <core/game_base.hpp>
+#include <core/game_number.hpp>
+
 #include "game_field.hpp"
 #include "types.hpp"
 
 namespace snake {
-class Game : public core::GameBase {
+using namespace core;
+class Game : public GameBase {
 
 private:
     unsigned tileSize_ { 32u };
@@ -26,6 +28,7 @@ private:
     unsigned filedColumnCount_ { 0 };
 
     GameField field_;
+    GameNumber<unsigned> score_;
     // std::vector<std::vector<GameTile>> gameField_;
 
 protected:
@@ -36,7 +39,11 @@ protected:
 
 public:
     Game() = delete;
-    Game(const unsigned& width, const unsigned& height, const sf::String& title);
+    Game(const unsigned& width,
+        const unsigned& height,
+        const sf::String& title,
+        const AssetsPairList& textures,
+        const AssetsPairList& fonts);
     ~Game() = default;
 };
 } // namespace snake

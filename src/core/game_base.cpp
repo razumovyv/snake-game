@@ -1,9 +1,13 @@
 // File game_base.cpp -----------------------------------
 #include <core/game_base.hpp>
 namespace core {
-GameBase::GameBase(const sf::String& title, const sf::VideoMode& mode)
+GameBase::GameBase(const sf::String& title, const sf::VideoMode& mode,
+    const std::initializer_list<std::pair<std::string, std::string>>& textures,
+    const std::initializer_list<std::pair<std::string, std::string>>& fonts)
     : title_(title)
     , videoMode_(mode)
+    , textures_(textures)
+    , fonts_(fonts)
     , frame_(mode.size)
     , state_(GameState::GAME_OVER)
 {
