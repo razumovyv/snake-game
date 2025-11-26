@@ -20,8 +20,19 @@ public:
     void eraseAsset(const AssetId& assetId);
     const AssetType& getAsset(const AssetId& assetId) const&;
     AssetsManager() = default;
+    AssetsManager(const std::initializer_list<std::pair<AssetId, std::string>>& assets);
     ~AssetsManager() = default;
 };
+
+template <typename AssetId, typename AssetType>
+AssetsManager<AssetId, AssetType>::AssetsManager(const std::initializer_list<std::pair<AssetId, std::string>>& assets)
+{
+    for (auto& asset : assets) {
+        if (asset.second != "") {
+            conteiner_.insert({ asset.first, AssetType(asset.second) });
+        }
+    }
+}
 
 template <typename AssetId, typename AssetType>
 bool AssetsManager<AssetId, AssetType>::addFromFile(const AssetId& assetId, const std::string& fileName)

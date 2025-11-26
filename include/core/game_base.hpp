@@ -31,7 +31,9 @@ protected:
 
 protected:
     GameBase() = delete;
-    GameBase(const sf::String& title, const sf::VideoMode& mode);
+    GameBase(const sf::String& title, const sf::VideoMode& mode,
+        const std::initializer_list<std::pair<std::string, std::string>>& textures,
+        const std::initializer_list<std::pair<std::string, std::string>>& fonts);
 
 public:
     virtual ~GameBase() = default;
