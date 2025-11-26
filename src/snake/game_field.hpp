@@ -1,6 +1,6 @@
 // File game_field.hpp ----------------------
-#ifndef SNAKE_GAME_TILE_HPP_
-#define SNAKE_GAME_TILE_HPP_
+#ifndef SNAKE_GAME_FIELD_HPP_
+#define SNAKE_GAME_FIELD_HPP_
 
 #include <vector>
 
