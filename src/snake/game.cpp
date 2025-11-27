@@ -25,7 +25,6 @@ void Game::init()
 {
     score_.setPosition(sf::Vector2f(10, 10));
     score_.setTextStyle(sf::Text::Style::Regular);
-    score_.setFillColor(sf::Color::Blue);
 }
 
 void Game::input(const std::optional<sf::Event>& event)

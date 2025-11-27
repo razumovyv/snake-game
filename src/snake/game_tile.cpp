@@ -2,29 +2,23 @@
 #include "game_tile.hpp"
 
 namespace snake {
-GameTile::GameTile(const TileType& type, const sf::Vector2u position, const sf::Vector2f size, const sf::Texture& texture)
-    : type_(type)
+GameTile::GameTile(const sf::Vector2f size, const sf::Vector2u position)
+    : tile_(size)
     , position_(position)
-    , tile_(size)
-    , texture_(texture)
-{
-    setTextureToTile();
-    tile_.setPosition(normolizePosition());
-}
-
-void GameTile::setTextureToTile()
-{
-    tile_.setTexture(&texture_);
-    tile_.setTextureRect(sf::IntRect({ 0, 0 }, { static_cast<int>(tile_.getSize().x), static_cast<int>(tile_.getSize().y) }));
-}
-
-sf::Vector2f GameTile::normolizePosition()
 {
     sf::Vector2f tileSize = tile_.getSize();
-    return sf::Vector2f(static_cast<float>(position_.x) * tileSize.x, static_cast<float>(position_.y) * tileSize.y);
+    tile_.setPosition(sf::Vector2f(
+        static_cast<float>(position_.x) * tileSize.x,
+        static_cast<float>(position_.y) * tileSize.y));
 }
 
-sf::RectangleShape GameTile::getTile() const
+GameTile::GameTile(const sf::Vector2f size, const sf::Vector2u position, const sf::Texture& texture)
+    : GameTile(size, position)
+{
+    setTexture(texture);
+}
+
+sf::RectangleShape GameTile::getDrawable() const
 {
     return tile_;
 }
@@ -32,12 +26,12 @@ sf::RectangleShape GameTile::getTile() const
 void GameTile::setTexture(const sf::Texture& texture)
 {
     texture_ = texture;
-    setTextureToTile();
+    tile_.setTexture(&texture_);
 };
 
-TileType GameTile::getType() const
+sf::Angle GameTile::getRotation() const
 {
-    return type_;
+    return tile_.getRotation();
 }
 
 void GameTile::setRotation(const sf::Angle& angle)
@@ -48,7 +42,6 @@ void GameTile::setRotation(const sf::Angle& angle)
 void GameTile::setPosition(const sf::Vector2u& position)
 {
     position_ = position;
-    tile_.setPosition(normolizePosition());
 }
 
 } // namespace snake

@@ -16,11 +16,11 @@
 #include <core/game_number.hpp>
 
 #include "game_field.hpp"
+#include "game_tile.hpp"
 #include "types.hpp"
 
 namespace snake {
-using namespace core;
-class Game : public GameBase {
+class Game : public core::GameBase {
 
 private:
     unsigned tileSize_ { 32u };
@@ -28,8 +28,7 @@ private:
     unsigned filedColumnCount_ { 0 };
 
     GameField field_;
-    GameNumber<unsigned> score_;
-    // std::vector<std::vector<GameTile>> gameField_;
+    core::GameNumber<unsigned> score_;
 
 protected:
     virtual void init() override;
