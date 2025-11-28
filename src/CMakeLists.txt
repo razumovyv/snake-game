@@ -11,7 +11,11 @@ set(CORE_SRC    ${ROOT_INC_DIR}/core/none_copyable.hpp
 
 source_group("" FILES ${CORE_SRC})
 
-set(GAME_SRC    ${ROOT_SRC_DIR}/snake/game.hpp
+set(GAME_SRC    ${ROOT_SRC_DIR}/snake/game_tile.hpp
+                ${ROOT_SRC_DIR}/snake/game_tile.cpp
+                ${ROOT_SRC_DIR}/snake/game_field.hpp
+                ${ROOT_SRC_DIR}/snake/game_field.cpp
+                ${ROOT_SRC_DIR}/snake/game.hpp
                 ${ROOT_SRC_DIR}/snake/game.cpp
                 ${ROOT_SRC_DIR}/snake/game_field.hpp
                 ${ROOT_SRC_DIR}/snake/game_field.cpp

@@ -1,13 +1,24 @@
-#include "snake/game.hpp"
-#include <core/engine.hpp>
 #include <iostream>
 #include <memory>
 
+#include <core/engine.hpp>
+
+#include "snake/game.hpp"
+
 int main()
 {
+    snake::AssetsPairList textures {
+        { snake::Assets::HEAD, "assets/images/head.png" },
+        { snake::Assets::BODY, "assets/images/snake.png" },
+        { snake::Assets::FOOD, "assets/images/apple.png" },
+        { snake::Assets::FIELD, "assets/images/field.png" }
+    };
+    snake::AssetsPairList fonts {
+        { snake::Fonts::DEFAULT, "assets/fonts/SonicMovieLogoFont.ttf" }
+    };
 
-    core::Engine& box = core::Engine::Create();
-    box.LoadGame(std::make_unique<snake::Game>(25u, 16u, 32u, L"Змейка"));
-    box.Play();
+    core::Engine& box = core::Engine::create(
+        std::make_shared<snake::Game>(1024u, 768u, L"Змейка", textures, fonts));
+    box.play();
     return 0;
 }

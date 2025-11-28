@@ -3,65 +3,63 @@
 
 namespace core {
 
-const sf::Time Engine::timePerFrame = sf::seconds(1.0f / 60.0f);
+const sf::Time Engine::timePerFrame_ = sf::seconds(1.0f / 60.0f);
 
-Engine::Engine()
+// Engine::Engine(GameBase& game)
+Engine::Engine(std::shared_ptr<GameBase> game)
+    : game_(game)
+    , pWindow_(std::make_unique<sf::RenderWindow>(game_->getVideoMode(), game_->getTitle(), sf::Style::Close))
+    , screen_(game_->getRenderTexture())
+    , isPlaying_(false)
 {
-    if (m_pWindow == nullptr) {
-        m_isPlaying = false;
-        m_pWindow = std::make_unique<sf::RenderWindow>();
-    }
+    sf::Vector2u windowSize = pWindow_->getSize();
+    sf::Vector2u gameFrameSize = screen_.getTexture().getSize();
+    sf::Vector2f newSceenPosition((static_cast<float>(windowSize.x - gameFrameSize.x) / 2),
+        (static_cast<float>(windowSize.y - gameFrameSize.y) / 2));
+    screen_.setPosition(newSceenPosition);
+    game_->init();
 }
 
-int Engine::LoadGame(std::unique_ptr<GameBase> ptr)
+void Engine::input()
 {
-    if (ptr == nullptr)
-        return -1;
-    m_pGame = std::move(ptr);
-    m_pGame->Init();
-
-    return 0;
-}
-
-void Engine::Input()
-{
-    while (const std::optional event = m_pWindow->pollEvent()) {
+    while (const std::optional event = pWindow_->pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
-            m_isPlaying = false;
-            m_pWindow->close();
+            isPlaying_ = false;
+            pWindow_->close();
         }
-        m_pGame->Input(event);
+        game_->input(event);
     }
 }
-void Engine::Update(const sf::Time& elapsed)
+void Engine::update(const sf::Time& elapsed)
 {
-    m_pGame->Update(elapsed);
+    game_->update(elapsed);
 }
-void Engine::Render()
+void Engine::render()
 {
-    m_pWindow->clear();
-    m_pGame->Draw(m_pWindow);
-    m_pWindow->display();
+    game_->draw();
+    pWindow_->clear();
+    screen_.setTexture(game_->getRenderTexture());
+    pWindow_->draw(screen_);
+    pWindow_->display();
 }
 
-void Engine::Play()
+void Engine::play()
 {
-    m_pWindow->create(sf::VideoMode(m_pGame->getWindowSize()), m_pGame->getWindowTitle(), sf::Style::Close);
-    m_isPlaying = true;
+    isPlaying_ = true;
     sf::Clock clock;
     sf::Time timeFrameLastUpdate = sf::Time::Zero;
-    while (m_isPlaying && m_pWindow->isOpen()) {
+    while (isPlaying_ && pWindow_->isOpen()) {
         sf::Time elapseTime = clock.restart();
         timeFrameLastUpdate += elapseTime;
 
-        Input();
+        input();
 
-        while (timeFrameLastUpdate > timePerFrame) {
-            timeFrameLastUpdate -= timePerFrame;
-            Update(timePerFrame);
+        while (timeFrameLastUpdate > timePerFrame_) {
+            timeFrameLastUpdate -= timePerFrame_;
+            update(timePerFrame_);
         }
 
-        Render();
+        render();
     }
 }
 

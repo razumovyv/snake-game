@@ -2,41 +2,50 @@
 #ifndef CORE_GAME_INTERFACE_HPP_
 #define CORE_GAME_INTERFACE_HPP_
 
-#include <memory>
+#include <core/assets_manager_base.hpp>
+
 #include <optional>
 #include <string>
 
+#include <SFML/Graphics/RenderTexture.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/String.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/Window/Event.hpp>
 
-#include <core/assets_manager_base.hpp>
-
 namespace core {
+enum class GameState {
+    RANING = 1,
+    PAUSEED = 2,
+    GAME_OVER = 3
+};
 class GameBase {
 
 protected:
-    unsigned windowWidth = 800;
-    unsigned windowHeight = 600;
-    sf::String windowTitle = "game";
-    AssetsManager<std::string, sf::Texture> m_textures;
-    AssetsManager<std::string, sf::Font> m_fonts;
+    sf::String title_;
+    sf::VideoMode videoMode_;
+    AssetsManager<std::string, sf::Texture> textures_;
+    AssetsManager<std::string, sf::Font> fonts_;
+    sf::RenderTexture frame_;
+    GameState state_;
 
 protected:
-    void setWindowSize(const unsigned& width, const unsigned& height);
+    GameBase() = delete;
+    GameBase(const sf::String& title, const sf::VideoMode& mode,
+        const std::initializer_list<std::pair<std::string, std::string>>& textures,
+        const std::initializer_list<std::pair<std::string, std::string>>& fonts);
 
 public:
-    GameBase() = default;
-
     virtual ~GameBase() = default;
-    virtual void Init() = 0;
-    virtual void Input(const std::optional<sf::Event>& event) = 0;
-    virtual void Update(const sf::Time& elapsed) = 0;
-    virtual void Draw(std::unique_ptr<sf::RenderWindow>& pWindow) = 0;
+    virtual void init() = 0;
+    virtual void input(const std::optional<sf::Event>& event) = 0;
+    virtual void update(const sf::Time& elapsed) = 0;
+    virtual void draw() = 0;
 
-    const sf::Vector2u getWindowSize() const;
-    const sf::String getWindowTitle() const;
+public:
+    const sf::String getTitle() const;
+    const sf::VideoMode getVideoMode() const;
+    const sf::Texture& getRenderTexture() const;
 };
 } // namespace core
 #endif

@@ -1,52 +1,66 @@
-// File game_field.cpp ------------------
 #include "game_field.hpp"
 #include <iostream>
+
 namespace snake {
-
-GameField::GameField(const unsigned& width, const unsigned& height, const unsigned& tileSize = 32)
-    : m_fieldWidth(width)
-    , m_fieldHeight(height)
-    , m_tileSize(tileSize)
+GameField::GameField(const sf::Vector2u fieldSize, const unsigned& tileSize)
+    : rowsCount_(fieldSize.x)
+    , columnsCount_(fieldSize.y)
+    , tileSize_(tileSize)
+    , fieldRenderTexture_(sf::Vector2u(rowsCount_ * tileSize_, columnsCount_ * tileSize_))
+    , fieldTiles_(rowsCount_, std::vector<sf::RectangleShape>(columnsCount_, sf::RectangleShape(sf::Vector2f(static_cast<float>(tileSize_), static_cast<float>(tileSize_)))))
 {
-
-    sf::RectangleShape tile_filed(sf::Vector2f(static_cast<float>(m_tileSize), static_cast<float>(m_tileSize)));
-    m_fieldMatrix = std::vector<std::vector<sf::RectangleShape>>(m_fieldWidth, std::vector<sf::RectangleShape>(m_fieldHeight, tile_filed));
-    size_t row_index = 0;
-    size_t tile_index = 0;
-    for (auto row = m_fieldMatrix.begin(); row != m_fieldMatrix.end(); ++row) {
-        tile_index = 0;
-        for (auto tile = row->begin(); tile != row->end(); ++tile) {
-            tile->setPosition(sf::Vector2f(static_cast<float>(row_index * m_tileSize), static_cast<float>(tile_index * m_tileSize)));
-            ++tile_index;
+    int rowIndex = 0;
+    int cellIndex = 0;
+    for (auto& row : fieldTiles_) {
+        cellIndex = 0;
+        for (auto& tile : row) {
+            tile.setPosition(sf::Vector2f(static_cast<float>(rowIndex * tileSize), static_cast<float>(cellIndex * tileSize)));
+            ++cellIndex;
         }
-        ++row_index;
+        ++rowIndex;
     }
 }
-const sf::Vector2u GameField::getFieldSize() const
+GameField::GameField(const sf::Vector2u fieldSize, const unsigned& tileSize, const sf::Texture& texture)
+    : rowsCount_(fieldSize.x)
+    , columnsCount_(fieldSize.y)
+    , tileSize_(tileSize)
+    , fieldRenderTexture_(sf::Vector2u(rowsCount_ * tileSize_, columnsCount_ * tileSize_))
+    , fieldTiles_(rowsCount_, std::vector<sf::RectangleShape>(columnsCount_, sf::RectangleShape(sf::Vector2f(static_cast<float>(tileSize_), static_cast<float>(tileSize_)))))
 {
-    return sf::Vector2u({ m_fieldWidth, m_fieldHeight });
-}
-
-const unsigned GameField::getTileSize() const
-{
-    return m_tileSize;
-}
-
-void GameField::setFieldTexture(const sf::Vector2u position, const sf::Texture* texture)
-{
-    if ((position.x <= m_fieldWidth) && (position.y <= m_fieldHeight)) {
-        (m_fieldMatrix.at(position.x)).at(position.y).setTexture(texture);
+    tileTexture_ = texture;
+    int rowIndex = 0;
+    int cellIndex = 0;
+    for (auto& row : fieldTiles_) {
+        cellIndex = 0;
+        for (auto& tile : row) {
+            tile.setTexture(&tileTexture_);
+            tile.setPosition(sf::Vector2f(static_cast<float>(rowIndex * tileSize), static_cast<float>(cellIndex * tileSize)));
+            ++cellIndex;
+        }
+        ++rowIndex;
     }
 }
-
-void GameField::Draw(std::unique_ptr<sf::RenderWindow>& pWindow)
+sf::RectangleShape GameField::getDrawable()
 {
-    for (auto row : m_fieldMatrix) {
-        for (auto tile : row) {
-            pWindow->draw(tile);
+    for (auto& row : fieldTiles_) {
+        for (auto& tile : row) {
+            fieldRenderTexture_.draw(tile);
+        }
+    }
+    fieldCreatedTexture_ = fieldRenderTexture_.getTexture();
+
+    sf::RectangleShape tmpField(sf::Vector2f(static_cast<float>(rowsCount_ * tileSize_), static_cast<float>(columnsCount_ * tileSize_)));
+    tmpField.setTexture(&fieldCreatedTexture_);
+    return tmpField;
+}
+void GameField::setTileTexture(const sf::Texture& texture)
+{
+    tileTexture_ = texture;
+    for (auto& row : fieldTiles_) {
+        for (auto& tile : row) {
+            tile.setTexture(&tileTexture_);
         }
     }
 }
 
 } // namespace snake
-// End of file game_filed.cpp------------

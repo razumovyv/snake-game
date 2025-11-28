@@ -2,6 +2,7 @@
 #ifndef CORE_ENGINE_HPP_
 #define CORE_ENGINE_HPP_
 
+#include <core/assets_manager_base.hpp>
 #include <core/game_base.hpp>
 #include <core/none_copyable.hpp>
 
@@ -14,29 +15,29 @@
 #include <unordered_map>
 
 namespace core {
-class Engine {
+class Engine : private NoneCopyable {
 private:
-    std::unique_ptr<sf::RenderWindow> m_pWindow;
-    std::unique_ptr<GameBase> m_pGame;
-    bool m_isPlaying;
-    static const sf::Time timePerFrame;
+    std::shared_ptr<GameBase> game_;
+    std::unique_ptr<sf::RenderWindow> pWindow_;
+    sf::Sprite screen_;
+    bool isPlaying_;
+    static const sf::Time timePerFrame_;
 
 private:
-    Engine();
-    void Input();
-    void Update(const sf::Time& elapsed);
-    void Render();
+    Engine() = delete;
+    Engine(std::shared_ptr<GameBase> game);
+    void input();
+    void update(const sf::Time& elapsed);
+    void render();
 
 public:
-    static Engine& Create()
+    ~Engine() = default;
+    static Engine& create(std::shared_ptr<GameBase> game)
     {
-        static Engine instance;
+        static Engine instance(game);
         return instance;
     }
-    int LoadGame(std::unique_ptr<GameBase> ptr);
-    void Play();
-
-    ~Engine() = default;
+    void play();
 
 }; // class Engine
 

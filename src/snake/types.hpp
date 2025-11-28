@@ -16,12 +16,8 @@ struct Fonts {
     inline static const std::string DEFAULT = "DEFAULT";
 };
 
-enum class Entities {
-    FIELD = 0,
-    HEAD = 10,
-    BODY = 11,
-    FOOD = 20
-};
+using AssetsPairList = std::initializer_list<std::pair<std::string, std::string>>;
+
 } // namespace snake
 #endif // !SNAKE_TYPE_HPP_
 // End of file types.hpp -------------------------

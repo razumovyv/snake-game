@@ -1,20 +1,28 @@
+// File game_base.cpp -----------------------------------
 #include <core/game_base.hpp>
-
 namespace core {
-void GameBase::setWindowSize(const unsigned& width, const unsigned& height)
+GameBase::GameBase(const sf::String& title, const sf::VideoMode& mode,
+    const std::initializer_list<std::pair<std::string, std::string>>& textures,
+    const std::initializer_list<std::pair<std::string, std::string>>& fonts)
+    : title_(title)
+    , videoMode_(mode)
+    , textures_(textures)
+    , fonts_(fonts)
+    , frame_(mode.size)
+    , state_(GameState::GAME_OVER)
 {
-    windowWidth = width;
-    windowHeight = height;
 }
-
-const sf::Vector2u GameBase::getWindowSize() const
+const sf::String GameBase::getTitle() const
 {
-    return sf::Vector2u(windowWidth, windowHeight);
+    return title_;
 }
-
-const sf::String GameBase::getWindowTitle() const
+const sf::VideoMode GameBase::getVideoMode() const
 {
-    return windowTitle;
+    return videoMode_;
 }
-
-} // namescapce core
+const sf::Texture& GameBase::getRenderTexture() const
+{
+    return frame_.getTexture();
+}
+} // namespcae core
+// End of file game_base.cpp ----------------------------
