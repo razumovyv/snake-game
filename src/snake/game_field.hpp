@@ -25,7 +25,7 @@ protected:
     void renderFieldTexture();
 
 public:
-    sf::RectangleShape getRenderedShape();
+    sf::RectangleShape getDrawable();
     void setTileTexture(const sf::Texture& texture);
     GameField(const sf::Vector2u fieldSize, const unsigned& tileSize);
     GameField(const sf::Vector2u fieldSize, const unsigned& tileSize, const sf::Texture& texture);

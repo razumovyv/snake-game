@@ -40,7 +40,7 @@ GameField::GameField(const sf::Vector2u fieldSize, const unsigned& tileSize, con
         ++rowIndex;
     }
 }
-sf::RectangleShape GameField::getRenderedShape()
+sf::RectangleShape GameField::getDrawable()
 {
     for (auto& row : fieldTiles_) {
         for (auto& tile : row) {

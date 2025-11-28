@@ -42,7 +42,7 @@ void Game::draw()
 {
     frame_.clear(sf::Color::Red);
 
-    frame_.draw(field_.getRenderedShape());
+    frame_.draw(field_.getDrawable());
     frame_.draw(score_.getDrawable());
 
     // TODO draw sceen
