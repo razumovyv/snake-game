@@ -19,8 +19,6 @@ set(GAME_SRC    ${ROOT_SRC_DIR}/snake/game_tile.hpp
                 ${ROOT_SRC_DIR}/snake/game.cpp
                 ${ROOT_SRC_DIR}/snake/game_field.hpp
                 ${ROOT_SRC_DIR}/snake/game_field.cpp
-                ${ROOT_SRC_DIR}/snake/entity.hpp
-                ${ROOT_SRC_DIR}/snake/entity.cpp
                 ${ROOT_SRC_DIR}/main.cpp
 ) 
 
