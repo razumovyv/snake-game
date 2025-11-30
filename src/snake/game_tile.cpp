@@ -1,6 +1,7 @@
 #include "game_tile.hpp"
 #include <cmath>
 #include <iostream>
+#include <utility>
 
 namespace snake {
 GameTile::GameTile(const unsigned& size, const sf::Vector2u position)
@@ -18,6 +19,63 @@ GameTile::GameTile(const unsigned& size, const sf::Vector2u position, const sf::
     : GameTile(size, position)
 {
     setTexture(texture);
+}
+
+GameTile::GameTile(const GameTile& rhs)
+    : tileSize_(rhs.tileSize_)
+    , position_(rhs.position_)
+    , moveSpeed_(rhs.moveSpeed_)
+    , tile_(rhs.tile_.getSize())
+    , texture_(rhs.texture_)
+{
+
+    tile_.setPosition(rhs.tile_.getPosition());
+    tile_.setTexture(rhs.tile_.getTexture());
+    tile_.setRotation(rhs.tile_.getRotation());
+}
+GameTile& GameTile::operator=(const GameTile& rhs)
+{
+    if (this == &rhs)
+        return *this;
+    tileSize_ = rhs.tileSize_;
+    position_ = rhs.position_;
+    moveSpeed_ = rhs.moveSpeed_;
+    texture_ = rhs.texture_;
+    tile_.setSize(rhs.tile_.getSize());
+    tile_.setPosition(rhs.tile_.getPosition());
+    tile_.setTexture(rhs.tile_.getTexture());
+    tile_.setRotation(rhs.tile_.getRotation());
+
+    return *this;
+}
+
+GameTile::GameTile(GameTile&& rhs)
+    : tileSize_(std::exchange(rhs.tileSize_, 0))
+    , position_(std::move(rhs.position_))
+    , moveSpeed_(std::exchange(rhs.moveSpeed_, 0))
+    , tile_(rhs.tile_.getSize())
+    , texture_(std::move(rhs.texture_))
+{
+    std::cout << "GameTile::GameTile(GameTile&& rhs)" << std::endl;
+    tile_.setTexture(&texture_);
+    tile_.setPosition(rhs.tile_.getPosition());
+    tile_.setRotation(rhs.tile_.getRotation());
+}
+GameTile& GameTile::operator=(GameTile&& rhs)
+{
+    if (this == &rhs)
+        return *this;
+    std::cout << "GameTile::operator=(GameTile&& rhs)" << std::endl;
+    tileSize_ = std::exchange(rhs.tileSize_, 0);
+    position_ = std::move(rhs.position_);
+    moveSpeed_ = std::exchange(rhs.moveSpeed_, 0);
+    texture_ = std::move(rhs.texture_);
+    tile_.setTexture(&texture_);
+    tile_.setSize(rhs.tile_.getSize());
+    tile_.setPosition(rhs.tile_.getPosition());
+    tile_.setRotation(rhs.tile_.getRotation());
+
+    return *this;
 }
 
 sf::RectangleShape GameTile::getDrawable() const

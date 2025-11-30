@@ -12,7 +12,7 @@ namespace snake {
 
 class GameTile {
 private:
-    const unsigned tileSize_;
+    unsigned tileSize_;
     sf::Vector2u position_;
     unsigned moveSpeed_;
     sf::RectangleShape tile_;
@@ -24,6 +24,10 @@ private:
 public:
     GameTile(const unsigned& size, const sf::Vector2u position);
     GameTile(const unsigned& size, const sf::Vector2u position, const sf::Texture& texture);
+    GameTile(const GameTile& rhs);
+    GameTile& operator=(const GameTile& rhs);
+    GameTile(GameTile&& rhs);
+    GameTile& operator=(GameTile&& rhs);
     GameTile() = default;
     ~GameTile() = default;
 
