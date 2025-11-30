@@ -16,6 +16,9 @@ Game::Game(const unsigned& width,
     , filedColumnCount_(videoMode_.size.y / tileSize_)
     , field_(sf::Vector2u(fieldRowCount_, filedColumnCount_), tileSize_, textures_.getAsset(Assets::FIELD))
     , score_(0, fonts_.getAsset(Fonts::DEFAULT))
+    , snakeBody_(
+          GameTile(tileSize_, { (fieldRowCount_ / 2u), (filedColumnCount_ / 2u) }, textures_.getAsset(Assets::HEAD)),
+          GameTile(tileSize_, { 0, 0 }, textures_.getAsset(Assets::BODY)))
 {
     sf::Vector2u newSize(fieldRowCount_ * tileSize_, filedColumnCount_ * tileSize_);
     if (!frame_.resize(newSize))
@@ -31,11 +34,27 @@ void Game::input(const std::optional<sf::Event>& event)
 {
     if (const auto* keyPress = event->getIf<sf::Event::KeyPressed>()) {
         std::cout << "KeyPressed: " << sf::Keyboard::getDescription(keyPress->scancode).toAnsiString() << std::endl;
+        if (keyPress->code == sf::Keyboard::Key::Left) {
+            snakeBody_.setDirection(Direction::Left);
+        }
+        if (keyPress->code == sf::Keyboard::Key::Right) {
+            snakeBody_.setDirection(Direction::Right);
+        }
+        if (keyPress->code == sf::Keyboard::Key::Up) {
+            snakeBody_.setDirection(Direction::Up);
+        }
+        if (keyPress->code == sf::Keyboard::Key::Down) {
+            snakeBody_.setDirection(Direction::Down);
+        }
+        if (keyPress->code == sf::Keyboard::Key::Escape) {
+            snakeBody_.setDirection(Direction::None);
+        }
     }
 }
 
 void Game::update(const sf::Time& elapsed)
 {
+    snakeBody_.update(elapsed);
 }
 
 void Game::draw()
@@ -44,6 +63,10 @@ void Game::draw()
 
     frame_.draw(field_.getDrawable());
     frame_.draw(score_.getDrawable());
+
+    for (auto cell : snakeBody_.getDrawable()) {
+        frame_.draw(cell);
+    }
 
     // TODO draw sceen
 

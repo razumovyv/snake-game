@@ -16,7 +16,7 @@
 #include <core/game_number.hpp>
 
 #include "game_field.hpp"
-
+#include "game_snake_entity.hpp"
 #include "game_tile.hpp"
 #include "types.hpp"
 
@@ -30,6 +30,7 @@ private:
 
     GameField field_;
     core::GameNumber<unsigned> score_;
+    SnakeEntity snakeBody_;
 
 protected:
     virtual void init() override;
