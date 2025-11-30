@@ -28,22 +28,24 @@ GameTile::GameTile(const GameTile& rhs)
     , tile_(rhs.tile_.getSize())
     , texture_(rhs.texture_)
 {
-
+    std::cout << "GameTile::GameTile(const GameTile& rhs)" << std::endl;
     tile_.setPosition(rhs.tile_.getPosition());
-    tile_.setTexture(rhs.tile_.getTexture());
+    tile_.setTexture(&texture_);
     tile_.setRotation(rhs.tile_.getRotation());
 }
 GameTile& GameTile::operator=(const GameTile& rhs)
 {
     if (this == &rhs)
         return *this;
+
+    std::cout << "GameTile::operator=(const GameTile& rhs)" << std::endl;
     tileSize_ = rhs.tileSize_;
     position_ = rhs.position_;
     moveSpeed_ = rhs.moveSpeed_;
     texture_ = rhs.texture_;
     tile_.setSize(rhs.tile_.getSize());
     tile_.setPosition(rhs.tile_.getPosition());
-    tile_.setTexture(rhs.tile_.getTexture());
+    tile_.setTexture(&texture_);
     tile_.setRotation(rhs.tile_.getRotation());
 
     return *this;
