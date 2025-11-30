@@ -16,6 +16,7 @@
 #include <core/game_number.hpp>
 
 #include "game_field.hpp"
+
 #include "game_tile.hpp"
 #include "types.hpp"
 
@@ -23,9 +24,9 @@ namespace snake {
 class Game : public core::GameBase {
 
 private:
-    unsigned tileSize_ { 32u };
-    unsigned fieldRowCount_ { 0 };
-    unsigned filedColumnCount_ { 0 };
+    unsigned tileSize_;
+    unsigned fieldRowCount_;
+    unsigned filedColumnCount_;
 
     GameField field_;
     core::GameNumber<unsigned> score_;
