@@ -1,4 +1,5 @@
 #include "game_snake_entity.hpp"
+#include <iostream>
 
 namespace snake {
 
@@ -22,20 +23,39 @@ std::vector<sf::RectangleShape> SnakeEntity::getDrawable() const
 
 void SnakeEntity::setDirection(const Direction& newDirection)
 {
-    if (!(((direction_ == Direction::Down) && (newDirection == Direction::Up))
-            || ((direction_ == Direction::Up) && (newDirection == Direction::Down))
-            || ((direction_ == Direction::Left) && (newDirection == Direction::Right))
-            || ((direction_ == Direction::Right) && (newDirection == Direction::Left)))) {
-        direction_ = newDirection;
+    if ((((direction_ == Direction::Down) && (newDirection != Direction::Up))
+            || ((direction_ == Direction::Up) && (newDirection != Direction::Down))
+            || ((direction_ == Direction::Left) && (newDirection != Direction::Right))
+            || ((direction_ == Direction::Right) && (newDirection != Direction::Left)))
+        || (direction_ == Direction::None)) {
+        dequeDirections_.push_front(newDirection);
+        std::cout << "SnakeEntity::direction_ = " << static_cast<int>(direction_) << std::endl;
     }
 }
 
 void SnakeEntity::update(const sf::Time& elapsed)
 {
+    if (!body_[0].isMoving()) {
+        for (size_t i = body_.size() - 1; i > 0; ++i) {
 
+            body_[i].setFieldPosition(body_[i - 1].getFieldPosition());
+        }
+        if (!dequeDirections_.empty()) {
+            direction_ = dequeDirections_.back();
+            dequeDirections_.pop_back();
+        }
+        body_[0].setFieldPosition(body_[0].getFieldPosition() + directions_[static_cast<size_t>(direction_)]);
+    }
     for (auto& tail : body_) {
         tail.update(elapsed);
     }
+}
+
+void SnakeEntity::grow(const sf::Vector2i& position)
+{
+
+    tailInstance_.setForceFieldPosition(position);
+    body_.push_back(tailInstance_);
 }
 
 } // namespace snake

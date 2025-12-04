@@ -1,6 +1,7 @@
 // FIle game_snake_body.hpp ----------------------------------------
 #ifndef GAME_SNAKE_BODY_HPP_
 #define GAME_SNAKE_BODY_HPP_
+#include <deque>
 #include <vector>
 
 #include <SFML/Graphics/RenderTexture.hpp>
@@ -16,18 +17,19 @@ enum class Direction {
 };
 class SnakeEntity {
 private:
-    const GameTile headInstance_;
-    const GameTile tailInstance_;
+    GameTile headInstance_;
+    GameTile tailInstance_;
     std::vector<GameTile> body_;
     std::vector<sf::Vector2i> directions_;
     Direction direction_;
+    std::deque<Direction> dequeDirections_;
 
-public:
 public:
     SnakeEntity(const GameTile& headInstance, const GameTile& tailInstance);
     void update(const sf::Time& elapsed);
     std::vector<sf::RectangleShape> getDrawable() const;
     void setDirection(const Direction& newDirection);
+    void grow(const sf::Vector2i& position);
 
     ~SnakeEntity() = default;
 
