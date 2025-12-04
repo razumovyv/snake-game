@@ -4,7 +4,7 @@
 #include <utility>
 
 namespace snake {
-GameTile::GameTile(const unsigned& size, const sf::Vector2u position)
+GameTile::GameTile(const unsigned& size, const sf::Vector2i position)
     : tileSize_(size)
     , position_(position)
     , moveSpeed_(tileSize_)
@@ -15,7 +15,7 @@ GameTile::GameTile(const unsigned& size, const sf::Vector2u position)
         std::round(static_cast<float>(position_.y) * static_cast<float>(tileSize_))));
 }
 
-GameTile::GameTile(const unsigned& size, const sf::Vector2u position, const sf::Texture& texture)
+GameTile::GameTile(const unsigned& size, const sf::Vector2i position, const sf::Texture& texture)
     : GameTile(size, position)
 {
     setTexture(texture);
@@ -101,13 +101,13 @@ void GameTile::setRotation(const sf::Angle& angle)
     tile_.setRotation(angle);
 }
 
-void GameTile::setFieldPosition(const sf::Vector2u& position)
+void GameTile::setFieldPosition(const sf::Vector2i& position)
 {
 
     position_ = position;
 }
 
-sf::Vector2u GameTile::getFieldPosition() const
+sf::Vector2i GameTile::getFieldPosition() const
 {
     return position_;
 }
@@ -119,7 +119,7 @@ sf::Vector2f GameTile::getFramePosition() const
 
 sf::Vector2f GameTile::normolizePosition(const sf::Vector2f& curentPosition)
 {
-    sf::Vector2u normolizedPosition = sf::Vector2<unsigned>(const_cast<sf::Vector2f&>(curentPosition) / static_cast<float>(tileSize_));
+    sf::Vector2i normolizedPosition = sf::Vector2<int>(const_cast<sf::Vector2f&>(curentPosition) / static_cast<float>(tileSize_));
     return sf::Vector2<float>(normolizedPosition);
 }
 
@@ -154,7 +154,7 @@ void GameTile::setMoveSpeed(const unsigned& moveSpeed)
     moveSpeed_ = moveSpeed;
 }
 
-void GameTile::setForceFieldPosition(const sf::Vector2u& position)
+void GameTile::setForceFieldPosition(const sf::Vector2i& position)
 {
     position_ = position;
     tile_.setPosition(sf::Vector2f(

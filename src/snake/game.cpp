@@ -17,7 +17,7 @@ Game::Game(const unsigned& width,
     , field_(sf::Vector2u(fieldRowCount_, filedColumnCount_), tileSize_, textures_.getAsset(Assets::FIELD))
     , score_(0, fonts_.getAsset(Fonts::DEFAULT))
     , snakeBody_(
-          GameTile(tileSize_, { (fieldRowCount_ / 2u), (filedColumnCount_ / 2u) }, textures_.getAsset(Assets::HEAD)),
+          GameTile(tileSize_, { static_cast<int>(fieldRowCount_ / 2u), static_cast<int>(filedColumnCount_ / 2) }, textures_.getAsset(Assets::HEAD)),
           GameTile(tileSize_, { 0, 0 }, textures_.getAsset(Assets::BODY)))
 {
     sf::Vector2u newSize(fieldRowCount_ * tileSize_, filedColumnCount_ * tileSize_);

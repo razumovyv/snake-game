@@ -13,7 +13,7 @@ namespace snake {
 class GameTile {
 private:
     unsigned tileSize_;
-    sf::Vector2u position_;
+    sf::Vector2i position_;
     unsigned moveSpeed_;
     sf::RectangleShape tile_;
     sf::Texture texture_;
@@ -22,8 +22,8 @@ private:
     sf::Vector2f normolizePosition(const sf::Vector2f& curentPosition);
 
 public:
-    GameTile(const unsigned& size, const sf::Vector2u position);
-    GameTile(const unsigned& size, const sf::Vector2u position, const sf::Texture& texture);
+    GameTile(const unsigned& size, const sf::Vector2i position);
+    GameTile(const unsigned& size, const sf::Vector2i position, const sf::Texture& texture);
     GameTile(const GameTile& rhs);
     GameTile& operator=(const GameTile& rhs);
     GameTile(GameTile&& rhs);
@@ -37,9 +37,9 @@ public:
     void setTexture(const sf::Texture& texture);
     sf::Angle getRotation() const;
     void setRotation(const sf::Angle& angle);
-    sf::Vector2u getFieldPosition() const;
-    void setFieldPosition(const sf::Vector2u& position);
-    void setForceFieldPosition(const sf::Vector2u& position);
+    sf::Vector2i getFieldPosition() const;
+    void setFieldPosition(const sf::Vector2i& position);
+    void setForceFieldPosition(const sf::Vector2i& position);
     sf::Vector2f getFramePosition() const;
 
     unsigned getMoveSpeed() const;
