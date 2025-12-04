@@ -154,4 +154,12 @@ void GameTile::setMoveSpeed(const unsigned& moveSpeed)
     moveSpeed_ = moveSpeed;
 }
 
+void GameTile::setForceFieldPosition(const sf::Vector2u& position)
+{
+    position_ = position;
+    tile_.setPosition(sf::Vector2f(
+        std::round(static_cast<float>(position_.x) * static_cast<float>(tileSize_)),
+        std::round(static_cast<float>(position_.y) * static_cast<float>(tileSize_))));
+}
+
 } // namespace snake

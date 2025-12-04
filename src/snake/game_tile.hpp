@@ -39,6 +39,7 @@ public:
     void setRotation(const sf::Angle& angle);
     sf::Vector2u getFieldPosition() const;
     void setFieldPosition(const sf::Vector2u& position);
+    void setForceFieldPosition(const sf::Vector2u& position);
     sf::Vector2f getFramePosition() const;
 
     unsigned getMoveSpeed() const;
