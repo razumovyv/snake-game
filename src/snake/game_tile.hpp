@@ -16,6 +16,7 @@ private:
     sf::Vector2i position_;
     unsigned moveSpeed_;
     sf::RectangleShape tile_;
+    bool isMoving_;
     sf::Texture texture_;
 
 private:
@@ -41,6 +42,7 @@ public:
     void setFieldPosition(const sf::Vector2i& position);
     void setForceFieldPosition(const sf::Vector2i& position);
     sf::Vector2f getFramePosition() const;
+    bool isMoving() const;
 
     unsigned getMoveSpeed() const;
     void setMoveSpeed(const unsigned& moveSpeed);

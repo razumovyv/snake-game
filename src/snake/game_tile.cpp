@@ -9,6 +9,7 @@ GameTile::GameTile(const unsigned& size, const sf::Vector2i position)
     , position_(position)
     , moveSpeed_(tileSize_)
     , tile_(sf::Vector2f(static_cast<float>(tileSize_), static_cast<float>(tileSize_)))
+    , isMoving_(false)
 {
     tile_.setPosition(sf::Vector2f(
         std::round(static_cast<float>(position_.x) * static_cast<float>(tileSize_)),
@@ -26,7 +27,9 @@ GameTile::GameTile(const GameTile& rhs)
     , position_(rhs.position_)
     , moveSpeed_(rhs.moveSpeed_)
     , tile_(rhs.tile_.getSize())
+    , isMoving_(rhs.isMoving_)
     , texture_(rhs.texture_)
+
 {
     std::cout << "GameTile::GameTile(const GameTile& rhs)" << std::endl;
     tile_.setPosition(rhs.tile_.getPosition());
@@ -43,6 +46,7 @@ GameTile& GameTile::operator=(const GameTile& rhs)
     position_ = rhs.position_;
     moveSpeed_ = rhs.moveSpeed_;
     texture_ = rhs.texture_;
+    isMoving_ = rhs.isMoving_;
     tile_.setSize(rhs.tile_.getSize());
     tile_.setPosition(rhs.tile_.getPosition());
     tile_.setTexture(&texture_);
@@ -56,6 +60,7 @@ GameTile::GameTile(GameTile&& rhs)
     , position_(std::move(rhs.position_))
     , moveSpeed_(std::exchange(rhs.moveSpeed_, 0))
     , tile_(rhs.tile_.getSize())
+    , isMoving_(std::exchange(rhs.isMoving_, 0))
     , texture_(std::move(rhs.texture_))
 {
     std::cout << "GameTile::GameTile(GameTile&& rhs)" << std::endl;
@@ -71,6 +76,7 @@ GameTile& GameTile::operator=(GameTile&& rhs)
     tileSize_ = std::exchange(rhs.tileSize_, 0);
     position_ = std::move(rhs.position_);
     moveSpeed_ = std::exchange(rhs.moveSpeed_, 0);
+    isMoving_ = std::exchange(rhs.isMoving_, 0);
     texture_ = std::move(rhs.texture_);
     tile_.setTexture(&texture_);
     tile_.setSize(rhs.tile_.getSize());
@@ -142,6 +148,9 @@ void GameTile::update(const sf::Time& elapsed)
     };
     if ((std::abs(delta.x) > 0.001) || (std::abs(delta.y) > 0.001)) {
         tile_.move(tickMovePosition);
+        isMoving_ = true;
+    } else {
+        isMoving_ = false;
     }
 }
 
@@ -160,6 +169,11 @@ void GameTile::setForceFieldPosition(const sf::Vector2i& position)
     tile_.setPosition(sf::Vector2f(
         std::round(static_cast<float>(position_.x) * static_cast<float>(tileSize_)),
         std::round(static_cast<float>(position_.y) * static_cast<float>(tileSize_))));
+}
+
+bool GameTile::isMoving() const
+{
+    return isMoving_;
 }
 
 } // namespace snake
