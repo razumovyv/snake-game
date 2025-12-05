@@ -12,15 +12,15 @@ Game::Game(const unsigned& width,
     const AssetsPairList& fonts)
     : GameBase(title, sf::VideoMode({ width, height }), textures, fonts)
     , tileSize_(32u)
-    , fieldRowCount_(videoMode_.size.x / tileSize_)
-    , filedColumnCount_(videoMode_.size.y / tileSize_)
-    , field_(sf::Vector2u(fieldRowCount_, filedColumnCount_), tileSize_, textures_.getAsset(Assets::FIELD))
+    , fieldRowCount_(videoMode_.size.y / tileSize_)
+    , fieldColumnCount_(videoMode_.size.x / tileSize_)
+    , field_(sf::Vector2u(fieldColumnCount_, fieldRowCount_), tileSize_, textures_.getAsset(Assets::FIELD))
     , score_(0, fonts_.getAsset(Fonts::DEFAULT))
     , snakeBody_(
-          GameTile(tileSize_, { static_cast<int>(fieldRowCount_ / 2u), static_cast<int>(filedColumnCount_ / 2) }, textures_.getAsset(Assets::HEAD)),
+          GameTile(tileSize_, { static_cast<int>(fieldColumnCount_ / 2u), static_cast<int>(fieldRowCount_ / 2) }, textures_.getAsset(Assets::HEAD)),
           GameTile(tileSize_, { 0, 0 }, textures_.getAsset(Assets::BODY)))
 {
-    sf::Vector2u newSize(fieldRowCount_ * tileSize_, filedColumnCount_ * tileSize_);
+    sf::Vector2u newSize(fieldColumnCount_ * tileSize_, fieldRowCount_ * tileSize_);
     if (!frame_.resize(newSize))
         std::cerr << "Can not resize Game::frame_" << std::endl;
 }
@@ -54,7 +54,7 @@ void Game::input(const std::optional<sf::Event>& event)
 
 void Game::update(const sf::Time& elapsed)
 {
-    snakeBody_.update(elapsed);
+    snakeBody_.update(elapsed, fieldRowCount_, fieldColumnCount_);
 }
 
 void Game::draw()

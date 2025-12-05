@@ -26,7 +26,7 @@ class Game : public core::GameBase {
 private:
     unsigned tileSize_;
     unsigned fieldRowCount_;
-    unsigned filedColumnCount_;
+    unsigned fieldColumnCount_;
 
     GameField field_;
     core::GameNumber<unsigned> score_;
