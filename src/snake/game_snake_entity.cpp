@@ -33,7 +33,7 @@ void SnakeEntity::setDirection(const Direction& newDirection)
     }
 }
 
-void SnakeEntity::update(const sf::Time& elapsed)
+void SnakeEntity::update(const sf::Time& elapsed, const unsigned& fieldRowCount, const unsigned& fieldColumnCount)
 {
     if (!body_[0].isMoving()) {
         for (size_t i = body_.size() - 1; i > 0; ++i) {
@@ -45,6 +45,21 @@ void SnakeEntity::update(const sf::Time& elapsed)
             dequeDirections_.pop_back();
         }
         body_[0].setFieldPosition(body_[0].getFieldPosition() + directions_[static_cast<size_t>(direction_)]);
+
+        sf::Vector2i headPosition = body_[0].getFieldPosition();
+
+        if (headPosition.x < 0) {
+            body_[0].setForceFieldPosition(sf::Vector2i(static_cast<int>(fieldColumnCount), headPosition.y));
+        }
+        if (headPosition.x >= static_cast<int>(fieldColumnCount)) {
+            body_[0].setForceFieldPosition(sf::Vector2i(0, headPosition.y));
+        }
+        if (headPosition.y < 0) {
+            body_[0].setForceFieldPosition(sf::Vector2i(headPosition.x, static_cast<int>(fieldRowCount)));
+        }
+        if (headPosition.y >= static_cast<int>(fieldRowCount)) {
+            body_[0].setForceFieldPosition(sf::Vector2i(headPosition.x, 0));
+        }
     }
     for (auto& tail : body_) {
         tail.update(elapsed);
