@@ -14,7 +14,7 @@ GameField::GameField(const sf::Vector2u fieldSize, const unsigned& tileSize)
     for (auto& row : fieldTiles_) {
         cellIndex = 0;
         for (auto& tile : row) {
-            tile.setPosition(sf::Vector2f(static_cast<float>(cellIndex * tileSize), static_cast<float>(rowIndex * tileSize)));
+            tile.setPosition(sf::Vector2f(static_cast<float>(cellIndex * static_cast<int>(tileSize)), static_cast<float>(rowIndex * static_cast<int>(tileSize))));
             ++cellIndex;
         }
         ++rowIndex;
@@ -34,7 +34,7 @@ GameField::GameField(const sf::Vector2u fieldSize, const unsigned& tileSize, con
         cellIndex = 0;
         for (auto& tile : row) {
             tile.setTexture(&tileTexture_);
-            tile.setPosition(sf::Vector2f(static_cast<float>(cellIndex * tileSize), static_cast<float>(rowIndex * tileSize)));
+            tile.setPosition(sf::Vector2f(static_cast<float>(cellIndex * static_cast<int>(tileSize)), static_cast<float>(rowIndex * static_cast<int>(tileSize))));
             ++cellIndex;
         }
         ++rowIndex;

@@ -139,8 +139,8 @@ void GameTile::update(const sf::Time& elapsed)
 
     sf::Vector2f delta = sf::Vector2<float>(position_) - tileFieldPosition;
     delta = { (std::round(delta.x * 1000) / 1000), (std::round(delta.y * 1000) / 1000) };
-    int moveSpeedX = (delta.x >= 0) ? ((delta.x == 0) ? 0 : moveSpeed_) : (-1) * moveSpeed_;
-    int moveSpeedY = (delta.y >= 0) ? ((delta.y == 0) ? 0 : moveSpeed_) : (-1) * moveSpeed_;
+    int moveSpeedX = (delta.x >= 0) ? ((delta.x == 0) ? 0 : static_cast<int>(moveSpeed_)) : (-1) * static_cast<int>(moveSpeed_);
+    int moveSpeedY = (delta.y >= 0) ? ((delta.y == 0) ? 0 : static_cast<int>(moveSpeed_)) : (-1) * static_cast<int>(moveSpeed_);
 
     sf::Vector2f tickMovePosition = {
         std::round(static_cast<float>(moveSpeedX) * elapsed.asSeconds()),
