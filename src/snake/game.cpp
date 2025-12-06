@@ -36,7 +36,7 @@ void Game::input(const std::optional<sf::Event>& event)
     if (const auto* keyPress = event->getIf<sf::Event::KeyPressed>()) {
         std::cout << "KeyPressed: " << sf::Keyboard::getDescription(keyPress->scancode).toAnsiString() << std::endl;
 
-        if (state_ == core::GameState::RUNING) {
+        if (state_ == core::GameState::PLAYING) {
             if (keyPress->code == sf::Keyboard::Key::Left) {
                 snakeBody_.setDirection(Direction::Left);
             }
@@ -58,7 +58,7 @@ void Game::input(const std::optional<sf::Event>& event)
 
 void Game::update(const sf::Time& elapsed)
 {
-    if (state_ == core::GameState::RUNING) {
+    if (state_ == core::GameState::PLAYING) {
         snakeBody_.update(elapsed, fieldRowCount_, fieldColumnCount_);
 
         sf::Vector2i headPosition = snakeBody_.getHeadFieldPosition();

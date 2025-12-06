@@ -15,7 +15,7 @@
 
 namespace core {
 enum class GameState {
-    RUNING = 1,
+    PLAYING = 1,
     PAUSEED = 2,
     GAME_OVER = 3
 };
