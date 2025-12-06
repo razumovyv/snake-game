@@ -29,7 +29,10 @@ public:
     void update(const sf::Time& elapsed, const unsigned& fieldRowCount, const unsigned& fieldColumnCount);
     std::vector<sf::RectangleShape> getDrawable() const;
     void setDirection(const Direction& newDirection);
-    void grow(const sf::Vector2i& position);
+    void grow();
+    const sf::Vector2i getHeadFieldPosition() const;
+    const sf::Vector2i getTailFieldPosition() const;
+    const std::vector<sf::Vector2i> getBodySegmentsPosition() const;
 
     ~SnakeEntity() = default;
 

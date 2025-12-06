@@ -66,11 +66,31 @@ void SnakeEntity::update(const sf::Time& elapsed, const unsigned& fieldRowCount,
     }
 }
 
-void SnakeEntity::grow(const sf::Vector2i& position)
+void SnakeEntity::grow()
 {
-
-    tailInstance_.setForceFieldPosition(position);
+    tailInstance_.setForceFieldPosition(getTailFieldPosition() - directions_[static_cast<size_t>(direction_)]);
     body_.push_back(tailInstance_);
+}
+
+const sf::Vector2i SnakeEntity::getHeadFieldPosition() const
+{
+    return body_.begin()->getFieldPosition();
+}
+
+const sf::Vector2i SnakeEntity::getTailFieldPosition() const
+{
+    return body_.end()->getFieldPosition();
+}
+
+const std::vector<sf::Vector2i> SnakeEntity::getBodySegmentsPosition() const
+{
+    std::vector<sf::Vector2i> positions;
+    for (auto& segment : body_) {
+        if (segment.getFieldPosition() != body_.begin()->getFieldPosition()) {
+            positions.push_back(segment.getFieldPosition());
+        }
+    }
+    return positions;
 }
 
 } // namespace snake
