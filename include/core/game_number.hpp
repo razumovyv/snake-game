@@ -376,6 +376,7 @@ template <typename TypeValue>
 GameNumber<TypeValue>& GameNumber<TypeValue>::operator++()
 {
     ++value_;
+    text_.setString(std::to_string(value_));
     return *this;
 }
 template <typename TypeValue>
@@ -383,12 +384,14 @@ GameNumber<TypeValue> GameNumber<TypeValue>::operator++(int)
 {
     GameNumber<TypeValue> tmp(this);
     tmp.value_++;
+    tmp.text_.setString(std::to_string(tmp.value_));
     return tmp;
 }
 template <typename TypeValue>
 GameNumber<TypeValue>& GameNumber<TypeValue>::operator--()
 {
     --value_;
+    text_.setString(std::to_string(value_));
     return *this;
 }
 template <typename TypeValue>
@@ -396,6 +399,7 @@ GameNumber<TypeValue> GameNumber<TypeValue>::operator--(int)
 {
     GameNumber<TypeValue> tmp(this);
     tmp.value_--;
+    tmp.text_.setString(std::to_string(tmp.value_));
     return tmp;
 }
 

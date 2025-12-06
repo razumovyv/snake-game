@@ -26,13 +26,14 @@ private:
 
 public:
     SnakeEntity(const GameTile& headInstance, const GameTile& tailInstance);
-    void update(const sf::Time& elapsed, const unsigned& fieldRowCount, const unsigned& fieldColumnCount);
+    void update(const sf::Time& elapsed);
     std::vector<sf::RectangleShape> getDrawable() const;
     void setDirection(const Direction& newDirection);
+    Direction getDirection() const;
     void grow();
     const sf::Vector2i getHeadFieldPosition() const;
     const sf::Vector2i getTailFieldPosition() const;
-    const std::vector<sf::Vector2i> getBodySegmentsPosition() const;
+    const std::vector<sf::Vector2f> getBodySegmentsPosition() const;
 
     ~SnakeEntity() = default;
 

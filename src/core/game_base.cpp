@@ -9,7 +9,7 @@ GameBase::GameBase(const sf::String& title, const sf::VideoMode& mode,
     , textures_(textures)
     , fonts_(fonts)
     , frame_(mode.size)
-    , state_(GameState::GAME_OVER)
+    , state_(GameState::NONE)
 {
 }
 const sf::String GameBase::getTitle() const

@@ -33,6 +33,9 @@ private:
     core::GameNumber<unsigned> score_;
     SnakeEntity snakeBody_;
     FoodSpawner food_;
+    std::vector<sf::String> stateStrings_;
+    sf::Text stateText_;
+    Direction memorySnakeDiretion_;
 
 protected:
     virtual void init() override;

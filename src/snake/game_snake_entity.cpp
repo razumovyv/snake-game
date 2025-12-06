@@ -33,10 +33,10 @@ void SnakeEntity::setDirection(const Direction& newDirection)
     }
 }
 
-void SnakeEntity::update(const sf::Time& elapsed, const unsigned& fieldRowCount, const unsigned& fieldColumnCount)
+void SnakeEntity::update(const sf::Time& elapsed)
 {
     if (!body_[0].isMoving()) {
-        for (size_t i = body_.size() - 1; i > 0; ++i) {
+        for (size_t i = body_.size() - 1; i > 0; --i) {
 
             body_[i].setFieldPosition(body_[i - 1].getFieldPosition());
         }
@@ -45,21 +45,6 @@ void SnakeEntity::update(const sf::Time& elapsed, const unsigned& fieldRowCount,
             dequeDirections_.pop_back();
         }
         body_[0].setFieldPosition(body_[0].getFieldPosition() + directions_[static_cast<size_t>(direction_)]);
-
-        sf::Vector2i headPosition = body_[0].getFieldPosition();
-
-        if (headPosition.x < 0) {
-            body_[0].setForceFieldPosition(sf::Vector2i(static_cast<int>(fieldColumnCount), headPosition.y));
-        }
-        if (headPosition.x >= static_cast<int>(fieldColumnCount)) {
-            body_[0].setForceFieldPosition(sf::Vector2i(0, headPosition.y));
-        }
-        if (headPosition.y < 0) {
-            body_[0].setForceFieldPosition(sf::Vector2i(headPosition.x, static_cast<int>(fieldRowCount)));
-        }
-        if (headPosition.y >= static_cast<int>(fieldRowCount)) {
-            body_[0].setForceFieldPosition(sf::Vector2i(headPosition.x, 0));
-        }
     }
     for (auto& tail : body_) {
         tail.update(elapsed);
@@ -68,8 +53,12 @@ void SnakeEntity::update(const sf::Time& elapsed, const unsigned& fieldRowCount,
 
 void SnakeEntity::grow()
 {
+    // if (!(body_.end() - 1)->isMoving()) {
     tailInstance_.setForceFieldPosition(getTailFieldPosition() - directions_[static_cast<size_t>(direction_)]);
     body_.push_back(tailInstance_);
+    // } else {
+    //     std::cout << "Tail is moving...";
+    // }
 }
 
 const sf::Vector2i SnakeEntity::getHeadFieldPosition() const
@@ -79,18 +68,23 @@ const sf::Vector2i SnakeEntity::getHeadFieldPosition() const
 
 const sf::Vector2i SnakeEntity::getTailFieldPosition() const
 {
-    return body_.end()->getFieldPosition();
+    return (body_.end() - 1)->getFieldPosition();
 }
 
-const std::vector<sf::Vector2i> SnakeEntity::getBodySegmentsPosition() const
+const std::vector<sf::Vector2f> SnakeEntity::getBodySegmentsPosition() const
 {
-    std::vector<sf::Vector2i> positions;
+    std::vector<sf::Vector2f> positions;
     for (auto& segment : body_) {
         if (segment.getFieldPosition() != body_.begin()->getFieldPosition()) {
-            positions.push_back(segment.getFieldPosition());
+            positions.push_back(segment.getFramePosition());
         }
     }
     return positions;
+}
+
+Direction SnakeEntity::getDirection() const
+{
+    return direction_;
 }
 
 } // namespace snake
