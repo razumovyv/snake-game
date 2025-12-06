@@ -1,6 +1,5 @@
 #include "game_tile.hpp"
 #include <cmath>
-#include <iostream>
 #include <utility>
 
 namespace snake {
@@ -31,7 +30,6 @@ GameTile::GameTile(const GameTile& rhs)
     , texture_(rhs.texture_)
 
 {
-    std::cout << "GameTile::GameTile(const GameTile& rhs)" << std::endl;
     tile_.setPosition(rhs.tile_.getPosition());
     tile_.setTexture(&texture_);
     tile_.setRotation(rhs.tile_.getRotation());
@@ -41,7 +39,6 @@ GameTile& GameTile::operator=(const GameTile& rhs)
     if (this == &rhs)
         return *this;
 
-    std::cout << "GameTile::operator=(const GameTile& rhs)" << std::endl;
     tileSize_ = rhs.tileSize_;
     position_ = rhs.position_;
     moveSpeed_ = rhs.moveSpeed_;
@@ -63,7 +60,7 @@ GameTile::GameTile(GameTile&& rhs)
     , isMoving_(std::exchange(rhs.isMoving_, 0))
     , texture_(std::move(rhs.texture_))
 {
-    std::cout << "GameTile::GameTile(GameTile&& rhs)" << std::endl;
+
     tile_.setTexture(&texture_);
     tile_.setPosition(rhs.tile_.getPosition());
     tile_.setRotation(rhs.tile_.getRotation());
@@ -72,7 +69,7 @@ GameTile& GameTile::operator=(GameTile&& rhs)
 {
     if (this == &rhs)
         return *this;
-    std::cout << "GameTile::operator=(GameTile&& rhs)" << std::endl;
+
     tileSize_ = std::exchange(rhs.tileSize_, 0);
     position_ = std::move(rhs.position_);
     moveSpeed_ = std::exchange(rhs.moveSpeed_, 0);
