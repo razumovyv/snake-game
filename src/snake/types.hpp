@@ -10,6 +10,7 @@ struct Assets {
     inline static const std::string BODY = "BODY";
     inline static const std::string FOOD = "FOOD";
     inline static const std::string FIELD = "FIELD";
+    inline static const std::string BIG_SNAKE = "BIG_SNAKE";
 };
 
 struct Fonts {
