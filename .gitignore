@@ -58,4 +58,5 @@ _deps
 tests/test-app
 [Oo]ut
 [Bb]uild
+[Uu]ml
 cpp.hint
