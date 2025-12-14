@@ -39,20 +39,20 @@ concept CorrectIdType = Enumerable<AssetId> || IsString<AssetId>;
 template<CorrectIdType AssetId, IsAsset AssetType>
 class Assets
 {
-private:
-  std::unordered_map<AssetId, std::shared_ptr<AssetType>> container_;
-
 public:
-  bool addFromFile(const AssetId& assetId, const std::string& fileName);
-  bool addFromAsset(const AssetId& assetId, const AssetType& asset);
-  void eraseAsset(const AssetId& assetId);
-  const AssetType& getAsset(const AssetId& assetId) const&;
   Assets() = default;
   Assets(
     const std::initializer_list<std::pair<AssetId, std::string>>& filesList);
   Assets(
     const std::initializer_list<std::pair<AssetId, AssetType>>& assetsList);
   ~Assets() = default;
+  bool addFromFile(const AssetId& assetId, const std::string& fileName);
+  bool addFromAsset(const AssetId& assetId, const AssetType& asset);
+  void eraseAsset(const AssetId& assetId);
+  const AssetType& getAsset(const AssetId& assetId) const&;
+
+private:
+  std::unordered_map<AssetId, std::shared_ptr<AssetType>> container_;
 };
 
 template<CorrectIdType AssetId, IsAsset AssetType>
