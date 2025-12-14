@@ -44,8 +44,7 @@ private:
 
 public:
   bool addFromFile(const AssetId& assetId, const std::string& fileName);
-  bool addFromAsset(const AssetId& assetId, const AssetType& fileName);
-  bool addFromAsset(const AssetId& assetId, AssetType&& fileName);
+  bool addFromAsset(const AssetId& assetId, const AssetType& asset);
   void eraseAsset(const AssetId& assetId);
   const AssetType& getAsset(const AssetId& assetId) const&;
   Assets() = default;
@@ -69,6 +68,16 @@ Assets<AssetId, AssetType>::Assets(
         << "Assets(): Актив с AssetId: " << asset.first
         << " не будет загружен. Имя файла пусто, или файла не существет.\n";
     }
+  }
+}
+
+template<CorrectIdType AssetId, IsAsset AssetType>
+Assets<AssetId, AssetType>::Assets(
+  const std::initializer_list<std::pair<AssetId, AssetType>>& assetsList)
+{
+  for (auto& asset : assetsList) {
+    container_.insert(
+      { asset.first, std::make_shared<AssetType>(AssetType(asset.second)) });
   }
 }
 
@@ -102,6 +111,15 @@ Assets<AssetId, AssetType>::addFromFile(const AssetId& assetId,
     std::cerr << "addFromFile(): Не удалось загрузить актив из файла. \n";
     return false;
   }
+  container_.insert({ assetId, asset });
+  return true;
+}
+
+template<CorrectIdType AssetId, IsAsset AssetType>
+bool
+Assets<AssetId, AssetType>::addFromAsset(const AssetId& assetId,
+                                         const AssetType& asset)
+{
   container_.insert({ assetId, asset });
   return true;
 }
