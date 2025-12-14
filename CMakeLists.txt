@@ -8,8 +8,8 @@ project(
 
 Set(CMAKE_CXX_EXTENSIONS OFF)
 
-Set(CXX_STANDARD 20)
-Set(CXX_STANDARD_REQUIRED TRUE)
+Set(CMAKE_CXX_STANDARD 20)
+Set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 
 # Run the cmake config script
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/config.cmake)
