@@ -2,7 +2,7 @@
 #ifndef CORE_GAME_INTERFACE_HPP_
 #define CORE_GAME_INTERFACE_HPP_
 
-#include <core/assets_manager_base.hpp>
+#include <core/assets_manager/assets.hpp>
 
 #include <optional>
 #include <string>
@@ -14,39 +14,43 @@
 #include <SFML/Window/Event.hpp>
 
 namespace core {
-enum class GameState {
-    NONE = 0,
-    PLAYING,
-    PAUSED,
-    GAME_OVER
+enum class GameState
+{
+  NONE = 0,
+  PLAYING,
+  PAUSED,
+  GAME_OVER
 };
-class GameBase {
+class GameBase
+{
 
 protected:
-    sf::String title_;
-    sf::VideoMode videoMode_;
-    AssetsManager<std::string, sf::Texture> textures_;
-    AssetsManager<std::string, sf::Font> fonts_;
-    sf::RenderTexture frame_;
-    GameState state_;
+  sf::String title_;
+  sf::VideoMode videoMode_;
+  Assets<std::string, sf::Texture> textures_;
+  Assets<std::string, sf::Font> fonts_;
+  sf::RenderTexture frame_;
+  GameState state_;
 
 protected:
-    GameBase() = delete;
-    GameBase(const sf::String& title, const sf::VideoMode& mode,
-        const std::initializer_list<std::pair<std::string, std::string>>& textures,
-        const std::initializer_list<std::pair<std::string, std::string>>& fonts);
+  GameBase() = delete;
+  GameBase(
+    const sf::String& title,
+    const sf::VideoMode& mode,
+    const std::initializer_list<std::pair<std::string, std::string>>& textures,
+    const std::initializer_list<std::pair<std::string, std::string>>& fonts);
 
 public:
-    virtual ~GameBase() = default;
-    virtual void init() = 0;
-    virtual void input(const std::optional<sf::Event>& event) = 0;
-    virtual void update(const sf::Time& elapsed) = 0;
-    virtual void draw() = 0;
+  virtual ~GameBase() = default;
+  virtual void init() = 0;
+  virtual void input(const std::optional<sf::Event>& event) = 0;
+  virtual void update(const sf::Time& elapsed) = 0;
+  virtual void draw() = 0;
 
 public:
-    const sf::String getTitle() const;
-    const sf::VideoMode getVideoMode() const;
-    const sf::Texture& getRenderTexture() const;
+  const sf::String getTitle() const;
+  const sf::VideoMode getVideoMode() const;
+  const sf::Texture& getRenderTexture() const;
 };
 } // namespace core
 #endif
