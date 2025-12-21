@@ -2,7 +2,7 @@
 #ifndef CORE_GAME_INTERFACE_HPP_
 #define CORE_GAME_INTERFACE_HPP_
 
-#include <core/assets_manager/assets.hpp>
+#include <core/assets.hpp>
 
 #include <optional>
 #include <string>

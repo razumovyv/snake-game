@@ -31,16 +31,7 @@ template<typename AssetType>
 concept IsAsset = IsTexture<AssetType> || IsFont<AssetType> ||
                   IsSoundBuffer<AssetType> || IsImage<AssetType>;
 
-template<typename AssetId>
-concept Enumerable = std::is_enum_v<AssetId>;
-
-template<typename AssetId>
-concept IsString = std::is_same_v<AssetId, std::string>;
-
-template<typename AssetId>
-concept CorrectIdType = Enumerable<AssetId> || IsString<AssetId>;
-
-template<CorrectIdType AssetId, IsAsset AssetType>
+template<typename AssetId, IsAsset AssetType>
 class Assets
 {
 public:
@@ -58,7 +49,7 @@ private:
   std::unordered_map<AssetId, std::unique_ptr<AssetType>> container_;
 };
 
-template<CorrectIdType AssetId, IsAsset AssetType>
+template<typename AssetId, IsAsset AssetType>
 Assets<AssetId, AssetType>::Assets(
   const std::initializer_list<std::pair<AssetId, std::string>>& filesList)
 {
@@ -78,7 +69,7 @@ Assets<AssetId, AssetType>::Assets(
   }
 }
 
-template<CorrectIdType AssetId, IsAsset AssetType>
+template<typename AssetId, IsAsset AssetType>
 Assets<AssetId, AssetType>::Assets(
   const std::initializer_list<std::pair<AssetId, AssetType>>& assetsList)
 {
@@ -92,7 +83,7 @@ Assets<AssetId, AssetType>::Assets(
   }
 }
 
-template<CorrectIdType AssetId, IsAsset AssetType>
+template<typename AssetId, IsAsset AssetType>
 bool
 Assets<AssetId, AssetType>::addFromFile(const AssetId& assetId,
                                         const std::string& fileName)
@@ -111,7 +102,7 @@ Assets<AssetId, AssetType>::addFromFile(const AssetId& assetId,
   return true;
 }
 
-template<CorrectIdType AssetId, IsAsset AssetType>
+template<typename AssetId, IsAsset AssetType>
 bool
 Assets<AssetId, AssetType>::addFromAsset(const AssetId& assetId,
                                          const AssetType& asset)
@@ -123,7 +114,7 @@ Assets<AssetId, AssetType>::addFromAsset(const AssetId& assetId,
   return true;
 }
 
-template<CorrectIdType AssetId, IsAsset AssetType>
+template<typename AssetId, IsAsset AssetType>
 const AssetType&
 Assets<AssetId, AssetType>::getAsset(const AssetId& assetId) const&
 {

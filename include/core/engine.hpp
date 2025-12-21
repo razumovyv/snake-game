@@ -2,7 +2,7 @@
 #ifndef CORE_ENGINE_HPP_
 #define CORE_ENGINE_HPP_
 
-#include <core/assets_manager/assets.hpp>
+#include <core/assets.hpp>
 #include <core/game_base.hpp>
 #include <core/none_copyable.hpp>
 
